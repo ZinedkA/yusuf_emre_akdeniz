@@ -35,7 +35,7 @@ const TRANSLATIONS = {
     about_p1: "I am continuing my master's degree in Mechatronics Engineering at Düzce University. I have over four years of hands-on experience in avionics system design, rocket technologies, and aerospace hardware development.",
     about_p2: "By taking on the responsibilities of Avionics Team Captain and System Designer in TEKNOFEST and IREC competitions, I managed the processes of the projects from the concept stage to operation. Within the scope of these duties, I designed flight computers, telemetry systems, and autonomous control boards.",
     about_p3: "Finally, I worked as a Hardware Design Engineer at Soylu Aerospace. I carried out the development processes of STM32H7-based autonomous flight control boards and various systems in accordance with MIL-STD-704 and DO-160 standards.",
-    about_location: 'Düzce, Turkey',
+    about_location: 'Balıkesir, Turkey',
     edu_msc_degree: 'MSc — Mechatronics Engineering',
     edu_msc_thesis: 'Thesis: Early Fault Detection in Aircraft via Machine Learning',
     edu_bsc_degree: 'BSc — Mechatronics Engineering',
@@ -174,7 +174,7 @@ const TRANSLATIONS = {
     contact_email_label:'Email',
     contact_phone_label:'Phone',
     contact_loc_label:  'Location',
-    contact_loc_val:    'Düzce, Turkey',
+    contact_loc_val:    'Balıkesir, Turkey',
 
     proj1_desc_long: 'The payload module of the rocket system participating in the International Rocket Engineering Competition (IREC) in the USA was developed. The end-to-end design, prototyping, and manufacturing processes of the payload\'s mechanical structure and avionics systems were completed. The system received full points from the competition judges and completed the planned flight missions within the margin of error. A 3-node LoRa communication architecture was designed to ensure uninterrupted data transfer during the project. This architecture provides bidirectional data flow between the ground station, an airborne transmitter (relay) module, and the main payload. Global Positioning System (GPS) coordinates, Inertial Measurement Unit (IMU) data, and system status messages obtained from sensors on the payload were transmitted to the ground station in real-time during flight. This infrastructure was optimized to transmit telemetry data losslessly at high altitudes and under harsh radio frequency conditions. Additionally, the mechanical integration of the payload inside the rocket was manufactured to withstand high acceleration and vibration conditions.',
     proj2_desc_long: 'Within the scope of the TEKNOFEST High Altitude Rocket Competition, I led the development of the rocket payload\'s hardware and software systems as the Avionics Team Captain. The payload\'s avionics board design, embedded software development phases, and manufacturing processes were personally conducted. The primary original task of this project was to develop a system capable of calculating the flight trajectory and estimated landing point without relying on satellite positioning data. The system performs real-time position, velocity, and orientation calculations using acceleration and angular velocity data obtained via the Inertial Measurement Unit (IMU). The obtained flight dynamics parameters were algorithmically processed, and the rocket\'s ballistic descent profile post-parachute deployment was modeled to derive the estimated landing coordinates. These calculated coordinates were packaged with standard flight telemetry data (altitude, temperature, pressure, battery status) and transmitted continuously to the ground station. During flight tests, the system operated with high accuracy, allowing recovery teams to quickly locate the rocket\'s landing zone.',
@@ -219,7 +219,7 @@ const TRANSLATIONS = {
     about_p1: 'Düzce Üniversitesi Mekatronik Mühendisliği bölümünde yüksek lisans eğitimime devam ediyorum. Aviyonik sistem tasarımı, roket teknolojileri ve havacılık donanım geliştirme alanlarında dört yılı aşkın uygulamalı tecrübem bulunuyor.',
     about_p2: 'TEKNOFEST ve IREC yarışmalarında Aviyonik Takım Kaptanı ve Sistem Tasarımcısı sorumluluklarını üstlenerek projelerin konsept aşamasından operasyonuna kadar olan süreçleri yönettim. Bu görevler kapsamında uçuş bilgisayarları, telemetri sistemleri ve otonom kontrol kartları tasarladım.',
     about_p3: 'Son olarak Soylu Aerospace bünyesinde Donanım Tasarım Mühendisi olarak görev yaptım. MIL-STD-704 ve DO-160 standartlarına uygun, STM32H7 tabanlı otonom uçuş kontrol kartlarını ve çeşitli sistemlerin geliştirme süreçlerini yürüttüm.',
-    about_location: 'Düzce, Türkiye',
+    about_location: 'Balıkesir, Türkiye',
     edu_msc_degree: 'Y. Lisans — Mekatronik Mühendisliği',
     edu_msc_thesis: 'Tez: Hava Araçlarında Makine Öğrenmesi ile Erken Arıza Tespiti',
     edu_bsc_degree: 'Lisans — Mekatronik Mühendisliği',
@@ -363,7 +363,7 @@ const TRANSLATIONS = {
     contact_email_label:'E-posta',
     contact_phone_label:'Telefon',
     contact_loc_label:  'Konum',
-    contact_loc_val:    'Düzce, Türkiye',
+    contact_loc_val:    'Balıkesir, Türkiye',
 
     // Footer
     footer_copy: '© 2026 Yusuf Emre Akdeniz — Mekatronik Mühendisi',
