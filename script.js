@@ -18,6 +18,7 @@ const TRANSLATIONS = {
     hero_desc: 'Mechatronics Engineering MSc student at Düzce University. Seeking new opportunities in aviation, defense, and autonomous systems with over 4 years of avionics and rocket project experience, and 1+ year of industry experience.',
     hero_btn_projects:  'View Projects',
     hero_btn_contact:   'Get in Touch',
+    hero_btn_cv:        'Download CV',
     stat_experience:    'Years Experience',
     stat_projects:      'Competition Projects',
 
@@ -202,6 +203,7 @@ const TRANSLATIONS = {
     hero_desc: 'Düzce Üniversitesi Mekatronik Mühendisliği Yüksek Lisans öğrencisi. 4 yılı aşkın aviyonik ve roket projesi, 1 yıl üzeri sektör deneyimimle havacılık, savunma ve otonom sistemler alanında yeni fırsatlar arıyorum.',
     hero_btn_projects:  'Projeleri Gör',
     hero_btn_contact:   'İletişime Geç',
+    hero_btn_cv:        'CV İndir',
     stat_experience:    'Yıllık Deneyim',
     stat_projects:      'Yarışma Projesi',
 
