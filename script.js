@@ -346,41 +346,75 @@ const TRANSLATIONS = {
 };
 
 /* ════════════════════════════════════════════
+   0. SAFE STORAGE & ALLOWLIST HELPERS
+════════════════════════════════════════════ */
+const VALID_THEMES = ['dark', 'light'];
+const VALID_LANGS  = ['en', 'tr'];
+const RICH_TEXT_KEYS = new Set([
+  'proj7_desc',
+  'hw1_desc_long', 'hw2_desc_long', 'hw3_desc_long',
+  'hw4_desc_long', 'hw5_desc_long', 'hw6_desc_long', 'hw7_desc_long',
+]);
+
+function safeGetStorage(key) {
+  try {
+    return window.localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function safeSetStorage(key, value) {
+  try {
+    window.localStorage.setItem(key, value);
+  } catch {
+    // Ignore storage errors (private mode / quota / blocked storage)
+  }
+}
+
+/* ════════════════════════════════════════════
    1. THEME TOGGLE — dark (default) / light
 ════════════════════════════════════════════ */
 (function initTheme() {
   const btn  = document.getElementById('theme-toggle');
   const html = document.documentElement;
-  const saved = localStorage.getItem('theme') || 'dark';
+  const raw  = safeGetStorage('theme');
+  const saved = VALID_THEMES.includes(raw) ? raw : 'dark';
   html.setAttribute('data-theme', saved);
 
   btn.addEventListener('click', () => {
     const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     html.setAttribute('data-theme', next);
-    localStorage.setItem('theme', next);
+    safeSetStorage('theme', next);
   });
 })();
 
 /* ════════════════════════════════════════════
    2. LANGUAGE TOGGLE — EN (default) / TR
 ════════════════════════════════════════════ */
-let currentLang = localStorage.getItem('lang') || 'en';
+const storedLang = safeGetStorage('lang');
+let currentLang = VALID_LANGS.includes(storedLang) && Object.prototype.hasOwnProperty.call(TRANSLATIONS, storedLang)
+  ? storedLang
+  : 'en';
 
 function applyTranslations(lang) {
-  const t = TRANSLATIONS[lang];
+  const safeLang = VALID_LANGS.includes(lang) && Object.prototype.hasOwnProperty.call(TRANSLATIONS, lang)
+    ? lang
+    : 'en';
+  const t = TRANSLATIONS[safeLang];
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.getAttribute('data-i18n');
-    if (!t[key]) return;
+    if (!Object.prototype.hasOwnProperty.call(t, key)) return;
 
-    if (key.includes('desc') || key.includes('about') || key.includes('exp') || key.includes('hw')) {
+    if (RICH_TEXT_KEYS.has(key)) {
       el.innerHTML = t[key];
     } else {
       el.textContent = t[key];
     }
   });
-  document.documentElement.setAttribute('lang', lang);
-  document.documentElement.setAttribute('data-lang', lang);
-  document.dispatchEvent(new CustomEvent('langchange', { detail: lang }));
+  document.documentElement.setAttribute('lang', safeLang);
+  document.documentElement.setAttribute('data-lang', safeLang);
+  document.dispatchEvent(new CustomEvent('langchange', { detail: safeLang }));
 }
 
 (function initLang() {
@@ -392,7 +426,7 @@ function applyTranslations(lang) {
 
   btn.addEventListener('click', () => {
     currentLang = currentLang === 'en' ? 'tr' : 'en';
-    localStorage.setItem('lang', currentLang);
+    safeSetStorage('lang', currentLang);
     applyTranslations(currentLang);
     label.textContent = currentLang === 'en' ? 'TR' : 'EN';
   });
@@ -509,20 +543,29 @@ function applyTranslations(lang) {
   function closeLightbox() {
     if (!lb) return;
     lb.classList.remove('show');
+    if (lbImg) lbImg.removeAttribute('src');
     syncBodyScrollLock();
   }
 
   function renderModalContent(card) {
-    const title = card.querySelector('h3') ? card.querySelector('h3').innerHTML : '';
-    let desc = '';
-    if (card.querySelector('.project-desc-long')) {
-      desc = card.querySelector('.project-desc-long').innerHTML;
-    } else if (card.querySelector('.project-desc')) {
-      desc = card.querySelector('.project-desc').innerHTML;
-    }
+    const titleEl = card.querySelector('h3');
+    const descEl = card.querySelector('.project-desc-long') || card.querySelector('.project-desc');
 
-    if (modalTitle) modalTitle.innerHTML = title;
-    if (modalDesc) modalDesc.innerHTML = desc;
+    if (modalTitle) {
+      modalTitle.textContent = titleEl ? titleEl.textContent : '';
+    }
+    if (modalDesc) {
+      if (descEl) {
+        const descKey = descEl.getAttribute('data-i18n');
+        if (descKey && RICH_TEXT_KEYS.has(descKey)) {
+          modalDesc.innerHTML = descEl.innerHTML;
+        } else {
+          modalDesc.textContent = descEl.textContent;
+        }
+      } else {
+        modalDesc.textContent = '';
+      }
+    }
   }
 
   function openModalForCard(group, index) {
