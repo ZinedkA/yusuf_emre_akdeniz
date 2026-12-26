@@ -20,10 +20,9 @@ const TRANSLATIONS = {
     hero_btn_projects:  'View Projects',
     hero_btn_contact:   'Get in Touch',
     hero_btn_cv:        'Download CV',
-    hero_card_label:    'Featured Hardware · TH753',
     stat_experience:    'Years Experience',
     stat_projects:      'Competition Projects',
-    stat_gpa:           'MSc GPA',
+    stat_hw_projects:   'Professional Projects',
 
     // About
     about_tag:      '01 / About',
@@ -192,10 +191,9 @@ const TRANSLATIONS = {
     hero_btn_projects:  'Projeleri Gör',
     hero_btn_contact:   'İletişime Geç',
     hero_btn_cv:        'CV İndir',
-    hero_card_label:    'Öne Çıkan Donanım · TH753',
     stat_experience:    'Yıllık Deneyim',
     stat_projects:      'Yarışma Projesi',
-    stat_gpa:           'Y. Lisans GNO',
+    stat_hw_projects:   'Profesyonel Proje',
 
     // About
     about_tag:      '01 / Hakkımda',
@@ -486,7 +484,6 @@ function applyTranslations(lang) {
   const lb = document.getElementById('lightbox-modal');
   const lbImg = document.getElementById('lightbox-img');
   const lbClose = document.querySelector('.close-lightbox');
-  const heroShowcase = document.getElementById('hero-showcase-card');
 
   let currentGroup = [];
   let currentProjectIndex = -1;
@@ -573,17 +570,9 @@ function applyTranslations(lang) {
       }, { rootMargin: '250px 0px' })
     : null;
 
-  let th753Group = null;
-  let th753Index = -1;
-
   projectGrids.forEach((grid) => {
     const cards = Array.from(grid.querySelectorAll('.project-card'));
     cards.forEach((card, index) => {
-      if (card.id === 'hw-th753') {
-        th753Group = cards;
-        th753Index = index;
-      }
-
       const imagesContainer = card.querySelector('.project-images');
       if (imagesContainer) {
         const firstImage = imagesContainer.querySelector('img');
@@ -618,16 +607,6 @@ function applyTranslations(lang) {
       });
     });
   });
-
-  if (heroShowcase && th753Group && th753Index >= 0) {
-    heroShowcase.addEventListener('click', () => openModalForCard(th753Group, th753Index));
-    heroShowcase.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openModalForCard(th753Group, th753Index);
-      }
-    });
-  }
 
   if (closeBtn) closeBtn.addEventListener('click', closeModal);
   modal.addEventListener('click', (e) => {

@@ -357,17 +357,11 @@ svg { width: 1em; height: 1em; }
   z-index: 0;
 }
 
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 3.5rem;
-  align-items: center;
-}
-
 .hero-content {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
+  max-width: 720px;
 }
 
 .hero-eyebrow {
@@ -433,85 +427,6 @@ svg { width: 1em; height: 1em; }
   width: 1px;
   height: 32px;
   background: var(--border);
-}
-
-/* ─── Hero Hardware Showcase ─── */
-.showcase-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
-  box-shadow: var(--shadow-card-hover);
-  cursor: pointer;
-  transition: border-color var(--transition), transform var(--transition);
-}
-
-.showcase-card:hover {
-  border-color: var(--border-hover);
-  transform: translateY(-2px);
-}
-
-.showcase-card:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-.showcase-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.8rem 1rem;
-  border-bottom: 1px solid var(--border);
-  background: var(--bg-secondary);
-}
-
-.showcase-label {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.72rem;
-  font-weight: 500;
-  color: var(--text-primary);
-}
-
-.showcase-rev {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.65rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: var(--accent);
-  padding: 0.15rem 0.45rem;
-  border: 1px solid var(--border-hover);
-  border-radius: 4px;
-  background: var(--accent-subtle);
-}
-
-.showcase-media {
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  background: var(--bg-secondary);
-}
-
-.showcase-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.45s ease;
-}
-
-.showcase-card:hover .showcase-media img {
-  transform: scale(1.03);
-}
-
-.showcase-specs {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.5rem 0.75rem;
-  padding: 0.75rem 1rem;
-  border-top: 1px solid var(--border);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.68rem;
-  color: var(--text-secondary);
 }
 
 /* ─────────────────────────────────────────────────
@@ -1171,16 +1086,6 @@ footer {
 #navbar.nav-open .hamburger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
 #navbar.nav-open .hamburger span:nth-child(2) { opacity: 0; }
 #navbar.nav-open .hamburger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-@media (max-width: 959px) {
-  .hero-grid {
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
-  }
-  .showcase-card {
-    max-width: 520px;
-  }
-}
 
 @media (max-width: 767px) {
   .container, .nav-container { padding: 0 1.25rem; }
