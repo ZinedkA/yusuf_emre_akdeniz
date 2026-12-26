@@ -3,54 +3,48 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="description" content="Yusuf Emre Akdeniz — Mechatronics Engineer specializing in avionics, embedded systems, and aerospace projects."/>
+  <meta name="description" content="Yusuf Emre Akdeniz — Mechatronics Engineer specializing in avionics, embedded systems, and aerospace hardware."/>
   <meta name="keywords" content="Mechatronics Engineer, Avionics, Embedded Systems, TEKNOFEST, IREC, PCB Design, STM32, ESP32"/>
   <meta property="og:title" content="Yusuf Emre Akdeniz | Mechatronics Engineer"/>
   <meta property="og:description" content="Avionics team captain, hardware designer, and rocket systems engineer with 4+ years of project experience."/>
   <title>Yusuf Emre Akdeniz | Mechatronics Engineer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="style.css"/>
   <link rel="icon" type="image/jpeg" href="yea_icon.jpeg" />
 </head>
 <body>
-
-  <!-- ─── CANVAS BACKGROUND ─── -->
-  <canvas id="starfield"></canvas>
 
   <!-- ─── NAVIGATION ─── -->
   <nav id="navbar">
     <div class="nav-container">
       <a href="#hero" class="nav-logo">YEA<span class="dot">.</span></a>
       <ul class="nav-links">
-        <li><a href="#about"      id="nav-about"      data-i18n="nav_about">About</a></li>
-        <li><a href="#experience" id="nav-experience" data-i18n="nav_experience">Experience</a></li>
-        <li><a href="#projects"   id="nav-projects"   data-i18n="nav_projects">Projects</a></li>
-        <li><a href="#skills"     id="nav-skills"     data-i18n="nav_skills">Skills</a></li>
-        <li><a href="#contact"    id="nav-contact"    data-i18n="nav_contact">Contact</a></li>
+        <li><a href="#about"             id="nav-about"      data-i18n="nav_about">About</a></li>
+        <li><a href="#experience"        id="nav-experience" data-i18n="nav_experience">Experience</a></li>
+        <li><a href="#projects"          id="nav-projects"   data-i18n="nav_projects">Projects</a></li>
+        <li><a href="#hardware-projects" id="nav-hardware"   data-i18n="nav_hardware">Hardware</a></li>
+        <li><a href="#skills"            id="nav-skills"     data-i18n="nav_skills">Skills</a></li>
+        <li><a href="#contact"           id="nav-contact"    data-i18n="nav_contact">Contact</a></li>
       </ul>
 
-      <!-- Controls group -->
       <div class="nav-controls">
-        <!-- Language toggle -->
         <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Toggle language" title="Dil / Language">
           <span class="lang-label" id="lang-label">TR</span>
         </button>
-        <!-- Theme toggle -->
         <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/>
             <line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
             <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/>
             <line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
             <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
           </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
           </svg>
         </button>
-        <!-- Hire Me CTA -->
         <a href="mailto:ysfmrakdeniz@gmail.com" class="nav-cta" id="nav-cta" data-i18n="nav_hire">Hire Me</a>
       </div>
 
@@ -62,48 +56,60 @@
 
   <!-- ─── HERO ─── -->
   <section id="hero">
-    <div class="hero-content">
-      <div class="hero-badge reveal">
-        <span class="badge-dot"></span>
-        <span data-i18n="hero_badge">Available for opportunities</span>
-      </div>
-      <h1 class="hero-title reveal">
-        Yusuf Emre<br/>
-        <span class="gradient-text">Akdeniz</span>
-      </h1>
-      <div class="hero-subtitle reveal">
-        <span class="typewriter" id="typewriter"></span>
-      </div>
-      <p class="hero-desc reveal" data-i18n="hero_desc">
-        Mechatronics Engineering MSc student at Düzce University. Seeking new opportunities in aviation, defense, and autonomous systems with over 4 years of avionics and rocket project experience, and 1+ year of industry experience.
-      </p>
-      <div class="hero-actions reveal">
-        <a href="#projects" class="btn btn-primary" id="hero-projects-btn" data-i18n="hero_btn_projects">View Projects</a>
-        <a href="#contact"  class="btn btn-ghost"   id="hero-contact-btn"  data-i18n="hero_btn_contact">Get in Touch</a>
-        <a href="Akdeniz_Yusuf_Emre_CV.pdf" target="_blank" rel="noopener" class="btn btn-ghost" id="hero-cv-btn" data-i18n="hero_btn_cv">Download CV</a>
-      </div>
-      <div class="hero-stats reveal">
-        <div class="stat">
-          <span class="stat-num">4+</span>
-          <span class="stat-label" data-i18n="stat_experience">Years Experience</span>
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <p class="hero-eyebrow reveal" data-i18n="hero_eyebrow">Mechatronics &amp; Avionics Hardware Engineer</p>
+        <h1 class="hero-title reveal">Yusuf Emre <span>Akdeniz</span></h1>
+        <p class="hero-desc reveal" data-i18n="hero_desc">
+          Mechatronics Engineering MSc student at Düzce University. Seeking new opportunities in aviation, defense, and autonomous systems with over 4 years of avionics and rocket project experience, and 1+ year of industry experience.
+        </p>
+        <div class="hero-actions reveal">
+          <a href="#projects" class="btn btn-primary" id="hero-projects-btn" data-i18n="hero_btn_projects">View Projects</a>
+          <a href="Akdeniz_Yusuf_Emre_CV.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-icon" id="hero-cv-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span data-i18n="hero_btn_cv">Download CV</span>
+          </a>
+          <a href="#contact" class="btn btn-ghost" id="hero-contact-btn" data-i18n="hero_btn_contact">Get in Touch</a>
         </div>
-        <div class="stat-divider"></div>
-        <div class="stat">
-          <span class="stat-num">10+</span>
-          <span class="stat-label" data-i18n="stat_projects">Competition Projects</span>
+        <div class="hero-stats reveal">
+          <div class="stat">
+            <span class="stat-num">4+</span>
+            <span class="stat-label" data-i18n="stat_experience">Years Experience</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-num">10+</span>
+            <span class="stat-label" data-i18n="stat_projects">Competition Projects</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-num">4.00</span>
+            <span class="stat-label" data-i18n="stat_gpa">MSc GPA</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-showcase reveal">
+        <div class="showcase-card" id="hero-showcase-card" role="button" tabindex="0" aria-label="Open TH753 Flight Computer details">
+          <div class="showcase-header">
+            <span class="showcase-label" data-i18n="hero_card_label">Featured Hardware · TH753</span>
+            <span class="showcase-rev">4-LAYER PCB</span>
+          </div>
+          <div class="showcase-media">
+            <img src="hardware-projects/pcb_4.jpeg" alt="TH753 Autonomous Flight Computer PCB" decoding="async">
+          </div>
+          <div class="showcase-specs">
+            <span>STM32H753</span>
+            <span>3x IMU · 2x Baro</span>
+            <span>MIL-STD-704 / DO-160</span>
+          </div>
         </div>
       </div>
     </div>
-    <div class="hero-visual reveal">
-      <div class="bg-animations">
-        <div class="anim-item anim-uav">✈️</div>
-        <div class="anim-item anim-rocket">🚀</div>
-        <div class="anim-item anim-satellite">🛰️</div>
-      </div>
-    </div>
-    <a href="#about" class="scroll-hint" id="scroll-hint-link">
-      <div class="scroll-arrow"></div>
-    </a>
   </section>
 
   <!-- ─── ABOUT ─── -->
@@ -126,18 +132,20 @@
           </p>
           <div class="about-links">
             <a href="mailto:ysfmrakdeniz@gmail.com" class="about-link" id="about-email-link">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
-              ysfmrakdeniz@gmail.com
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+              <span>ysfmrakdeniz@gmail.com</span>
             </a>
             <span class="about-link no-hover">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
               <span data-i18n="about_location">Balıkesir, Turkey</span>
             </span>
           </div>
         </div>
         <div class="about-cards reveal">
           <div class="edu-card glass-card" id="edu-msc-card">
-            <div class="edu-icon">🎓</div>
+            <div class="edu-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </div>
             <div class="edu-info">
               <span class="edu-degree" data-i18n="edu_msc_degree">MSc — Mechatronics Engineering</span>
               <span class="edu-school">Düzce University</span>
@@ -146,16 +154,20 @@
             </div>
           </div>
           <div class="edu-card glass-card" id="edu-bsc-card">
-            <div class="edu-icon">📐</div>
+            <div class="edu-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </div>
             <div class="edu-info">
               <span class="edu-degree" data-i18n="edu_bsc_degree">BSc — Mechatronics Engineering</span>
               <span class="edu-school">Düzce University</span>
               <span class="edu-gpa">GPA: 3.18 / 4.00</span>
-              <span class="edu-thesis" data-i18n="edu_bsc_thesis">Thesis: Modüler Güdüm Kiti</span>
+              <span class="edu-thesis" data-i18n="edu_bsc_thesis">Thesis: Target Recognition and Tracking for Autonomous Systems</span>
             </div>
           </div>
           <div class="about-lang glass-card">
-            <div class="lang-icon">🌐</div>
+            <div class="lang-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
             <div class="lang-info">
               <span class="lang-name" data-i18n="lang_name">English</span>
               <span class="lang-level" data-i18n="lang_level">B1 — Intermediate</span>
@@ -184,11 +196,14 @@
             <div class="exp-header">
               <div class="exp-title-group">
                 <h3 data-i18n="exp1_title">Hardware Design Engineer</h3>
-                <a href="https://www.soylu.com" target="_blank" rel="noopener noreferrer" class="exp-company" style="text-decoration: underline; color: inherit;">Soylu Aerospace A.Ş.</a>
+                <a href="https://www.soylu.com" target="_blank" rel="noopener noreferrer" class="exp-company">Soylu Aerospace A.Ş.</a>
               </div>
               <div class="exp-meta">
                 <span class="exp-date" data-i18n="exp1_date">Nov 2024 — Sep 2026</span>
-                <span class="exp-location">📍 Düzce</span>
+                <span class="exp-location">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <span>Düzce</span>
+                </span>
               </div>
             </div>
             <div class="exp-tags">
@@ -200,7 +215,6 @@
             </div>
             <ul class="exp-bullets">
               <li data-i18n="exp1_b1">Developed STM32H753-based Autonomous Flight Control Board for VTOL and drone platforms.</li>
-	      <!-- <li data-i18n="exp1_b2">Developed STM32F765 flight control board for FPV and mini drones.</li> -->
               <li data-i18n="exp1_b3">Developed adjustable multi-output Power Distribution Board with 260 A current capacity.</li>
               <li data-i18n="exp1_b4">Developed a buck regulator supporting 6-60V input voltage.</li>
               <li data-i18n="exp1_b5">Designed an expansion board featuring an Ethernet switch and USB hub.</li>
@@ -222,11 +236,14 @@
             <div class="exp-header">
               <div class="exp-title-group">
                 <h3 data-i18n="exp2_title">Embedded Software &amp; Hardware Design Engineer</h3>
-                <a href="https://www.puhuelectronics.com" target="_blank" rel="noopener noreferrer" class="exp-company" style="text-decoration: underline; color: inherit;">Puhu Electronics A.Ş.</a>
+                <a href="https://www.puhuelectronics.com" target="_blank" rel="noopener noreferrer" class="exp-company">Puhu Electronics A.Ş.</a>
               </div>
               <div class="exp-meta">
                 <span class="exp-date" data-i18n="exp2_date">Jun 2024 — Oct 2024</span>
-                <span class="exp-location">📍 Gölbaşı, Ankara</span>
+                <span class="exp-location">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <span>Gölbaşı, Ankara</span>
+                </span>
               </div>
             </div>
             <div class="exp-tags">
@@ -245,18 +262,6 @@
           </div>
         </div>
 
-      </div>
-    </div>
-  </section>
-
-  <!-- ─── INTERNSHIP ─── -->
-  <section id="internship">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag" data-i18n="intern_tag">02.5 / Internship</span>
-        <h2 class="section-title" data-i18n="intern_title">Internship</h2>
-      </div>
-      <div class="timeline">
         <div class="timeline-item reveal" id="exp-intern">
           <div class="timeline-marker">
             <div class="marker-dot"></div>
@@ -264,12 +269,18 @@
           <div class="timeline-content glass-card">
             <div class="exp-header">
               <div class="exp-title-group">
-                <h3 data-i18n="exp3_title">Intern Mechatronics Engineer</h3>
-                <a href="https://www.puhuelectronics.com" target="_blank" rel="noopener noreferrer" class="exp-company" style="text-decoration: underline; color: inherit;">Puhu Electronics A.Ş.</a>
+                <div class="exp-title-row">
+                  <h3 data-i18n="exp3_title">Intern Mechatronics Engineer</h3>
+                  <span class="exp-badge" data-i18n="intern_badge">Internship</span>
+                </div>
+                <a href="https://www.puhuelectronics.com" target="_blank" rel="noopener noreferrer" class="exp-company">Puhu Electronics A.Ş.</a>
               </div>
               <div class="exp-meta">
                 <span class="exp-date" data-i18n="exp3_date">Feb 2024 — May 2024</span>
-                <span class="exp-location">📍 Gölbaşı, Ankara</span>
+                <span class="exp-location">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <span>Gölbaşı, Ankara</span>
+                </span>
               </div>
             </div>
             <ul class="exp-bullets">
@@ -279,6 +290,7 @@
             </ul>
           </div>
         </div>
+
       </div>
     </div>
   </section>
@@ -292,164 +304,168 @@
       </div>
       <div class="projects-grid">
 
-        <div class="project-card glass-card reveal" id="proj-irec">
+        <div class="project-card glass-card reveal" id="proj-irec" role="button" tabindex="0">
           <div class="project-content">
-            <h3 data-i18n="proj1_title">IREC 2025</h3>
+            <h3 data-i18n="proj1_title">IREC 2025 &amp; 2026 (USA)</h3>
             <p class="project-subtitle" data-i18n="proj1_sub">International Rocket Engineering Competition — USA</p>
             <p class="project-desc" data-i18n="proj1_desc">
-              Achieved full score on payload design at the prestigious US competition.
-              Built a 3-node LoRa communication architecture transmitting GPS, IMU, &amp; message data between Ground Station, Transmitter, and Payload.
+              Achieved full score on payload design at the prestigious US competition. Built a 3-node LoRa communication architecture transmitting GPS, IMU &amp; message data between Ground Station, Transmitter, and Payload.
             </p>
-            <div class="project-desc-long" data-i18n="proj1_desc_long" style="display: none;">
-              ABD'de gerçekleştirilen Uluslararası Roket Mühendisliği Yarışması'nda (IREC) yer alan roket sisteminin görev yükü modülü geliştirilmiştir. Görev yükünün mekanik yapısı ve aviyonik sistemlerinin uçtan uca tasarımı, prototiplenmesi ve üretim süreçleri tamamlanmıştır. Sistem, yarışma hakemlerinden tam puan almış ve planlanan uçuş görevlerini hata payı sınırları içinde tamamlamıştır. Proje kapsamında kesintisiz veri aktarımı sağlamak amacıyla üç noktalı bir LoRa haberleşme mimarisi tasarlanmıştır. Bu mimari; yer istasyonu, havada bulunan iletimci (röle) modül ve ana görev yükü arasında çift yönlü veri akışı sağlamaktadır. Uçuş esnasında görev yükü üzerinde bulunan sensörlerden elde edilen Küresel Konumlama Sistemi (GPS) koordinatları, Ataletsel Ölçüm Birimi (IMU) verileri ve sistem durum mesajları gerçek zamanlı olarak yer istasyonuna aktarılmıştır. Bu altyapı, telemetri verilerinin yüksek irtifada ve zorlu radyo frekansı koşullarında kayıpsız iletilmesini sağlamak üzere optimize edilmiştir. Ek olarak, görev yükünün roket içi mekanik entegrasyonu yüksek ivmelenme ve titreşim koşullarına dayanacak şekilde üretilmiştir.
-            </div>
+            <div class="project-desc-long" data-i18n="proj1_desc_long" style="display: none;"></div>
             <div class="project-images" style="display: none;">
-              <img src="irec-2025/Gemini_Generated_Image_8rgcrk8rgcrk8rgc.png" alt="IREC 2025 payload concept">
-              <img src="irec-2025/IMG_20250511_235259.jpg" alt="IREC 2025 avionics assembly">
-              <img src="irec-2025/IMG_20250512_012241.jpeg" alt="IREC 2025 hardware detail">
+              <img data-src="irec-2025/Gemini_Generated_Image_8rgcrk8rgcrk8rgc.png" alt="IREC 2025 payload concept">
+              <img data-src="irec-2025/IMG_20250511_235259.jpg" alt="IREC 2025 avionics assembly">
+              <img data-src="irec-2025/IMG_20250512_012241.jpeg" alt="IREC 2025 hardware detail">
             </div>
             <div class="project-tags">
               <span class="tag">ESP32-S3</span><span class="tag">LoRa</span>
               <span class="tag">C/C++</span><span class="tag">Altium</span>
             </div>
-            <button type="button" class="btn btn-ghost project-details-btn" data-i18n="proj_details_btn">Detayları Gör</button>
+            <div class="project-more">
+              <span data-i18n="proj_details_btn">View details</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </div>
           </div>
         </div>
 
-        <div class="project-card glass-card reveal" id="proj-tnf-high">
+        <div class="project-card glass-card reveal" id="proj-tnf-high" role="button" tabindex="0">
           <div class="project-content">
             <h3 data-i18n="proj2_title">TEKNOFEST — High Altitude Rocket 2025</h3>
             <p class="project-subtitle" data-i18n="proj2_sub">Avionics Team Captain</p>
             <p class="project-desc" data-i18n="proj2_desc">
               Designed &amp; manufactured the payload avionics system. Developed algorithm that estimates landing position from IMU data and transmits telemetry to the ground station in real-time.
             </p>
-            <div class="project-desc-long" data-i18n="proj2_desc_long" style="display: none;">
-              TEKNOFEST Yüksek İrtifa Roket Yarışması kapsamında, Aviyonik Takım Kaptanı olarak roket görev yükünün donanım ve yazılım sistemlerinin geliştirilmesine liderlik edilmiştir. Görev yükünün aviyonik kart tasarımı, gömülü yazılım geliştirme aşamaları ve üretim süreçleri bizzat yürütülmüştür. Bu projenin temel özgün görevi, uydu konumlama verisine bağımlı kalmadan uçuş yörüngesini ve tahmini iniş noktasını hesaplayabilen bir sistemin geliştirilmesidir. Sistem, Ataletsel Ölçüm Birimi (IMU) üzerinden alınan ivme ve açısal hız verilerini kullanarak anlık konum, hız ve yönelim hesaplamaları gerçekleştirmektedir. Elde edilen uçuş dinamiği parametreleri algoritmik olarak işlenmiş ve roketin paraşüt açılma sonrasındaki balistik düşüş profili modellenerek tahmini iniş noktası koordinatları türetilmiştir. Hesaplanan bu koordinatlar, standart uçuş telemetri verileri (irtifa, sıcaklık, basınç, batarya durumu) ile paketlenerek yer istasyonuna kesintisiz bir şekilde aktarılmıştır. Uçuş testleri esnasında sistem yüksek doğrulukla çalışarak kurtarma ekiplerinin roketin düştüğü bölgeyi hızlıca tespit etmesine olanak tanımıştır.
-            </div>
+            <div class="project-desc-long" data-i18n="proj2_desc_long" style="display: none;"></div>
             <div class="project-images" style="display: none;">
-              <img src="tekno-high-2025/WhatsApp Image 2026-08-12 at 15.34.35.jpeg" alt="TEKNOFEST High Altitude Rocket 2025 avionics">
+              <img data-src="tekno-high-2025/WhatsApp Image 2026-08-12 at 15.34.35.jpeg" alt="TEKNOFEST High Altitude Rocket 2025 avionics">
             </div>
             <div class="project-tags">
               <span class="tag">ESP32-S3</span><span class="tag">Sensor Fusion</span>
               <span class="tag">LoRa</span><span class="tag">Telemetry</span>
             </div>
-            <button type="button" class="btn btn-ghost project-details-btn" data-i18n="proj_details_btn">Detayları Gör</button>
+            <div class="project-more">
+              <span data-i18n="proj_details_btn">View details</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </div>
           </div>
         </div>
 
-        <div class="project-card glass-card reveal" id="proj-tnf-sub">
+        <div class="project-card glass-card reveal" id="proj-tnf-sub" role="button" tabindex="0">
           <div class="project-content">
             <h3 data-i18n="proj3_title">TEKNOFEST — Underwater Rocket 2025</h3>
             <p class="project-subtitle" data-i18n="proj3_sub">Autonomous Underwater Vehicle</p>
             <p class="project-desc" data-i18n="proj3_desc">
               Developed the control board for an autonomous underwater rocket vehicle. Analog sensor signals digitised via OpAmp &amp; ADC. Propulsion system built with BLDC and servo motors.
             </p>
-            <div class="project-desc-long" data-i18n="proj3_desc_long" style="display: none;">
-              TEKNOFEST Sualtı Sistemleri yarışması için tasarlanan ve tamamen otonom olarak görev yapabilen Sualtı Roket Aracının ana uçuş ve dalış kontrol kartı tasarlanmıştır. Yarışma şartnamesinde belirtilen derinlik, sızdırmazlık ve görev isterlerini karşılamak üzere geliştirilen sistemde, çevresel verileri okumak için analog sensörler kullanılmıştır. Su altı ortamının getirdiği elektriksel gürültü ve düşük sinyal seviyeleri sorununu çözmek amacıyla, sensörlerden elde edilen ham analog sinyaller işlemsel yükselteç (Opamp) devreleri üzerinden geçirilerek filtrelenmiş ve genlikleri ayarlanmıştır. Ardından, Analog-Dijital Dönüştürücü (ADC) birimleri kullanılarak bu sinyallerin yüksek çözünürlüklü dijital verilere dönüşümü sağlanmıştır. Aracın tahrik ve yönlendirme sistemleri, Fırçasız DC (BLDC) motorlar ve su altı koşullarına uygun servo motorlar kullanılarak inşa edilmiştir. Geliştirilen kontrol kartı, sensör verilerini işleyerek bu motorları otonom seyrüsefer algoritmalarına uygun olarak sürmüştür. Üretilen roket, deniz koşullarında başarıyla test edilmiş ve yarışmada finalist statüsüne ulaşmıştır.
-            </div>
+            <div class="project-desc-long" data-i18n="proj3_desc_long" style="display: none;"></div>
             <div class="project-images" style="display: none;">
-              <img src="tekno-sub-2025/IMG_20250827_000604.jpg" alt="TEKNOFEST Underwater Rocket 2025">
+              <img data-src="tekno-sub-2025/IMG_20250827_000604.jpg" alt="TEKNOFEST Underwater Rocket 2025">
             </div>
             <div class="project-tags">
               <span class="tag">ESP32-S3</span><span class="tag">BLDC</span>
               <span class="tag">ADC</span><span class="tag">Altium</span>
             </div>
-            <button type="button" class="btn btn-ghost project-details-btn" data-i18n="proj_details_btn">Detayları Gör</button>
+            <div class="project-more">
+              <span data-i18n="proj_details_btn">View details</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </div>
           </div>
         </div>
 
-        <div class="project-card glass-card reveal" id="proj-tnf-air">
+        <div class="project-card glass-card reveal" id="proj-tnf-air" role="button" tabindex="0">
           <div class="project-content">
             <h3 data-i18n="proj4_title">TEKNOFEST — Air Defense Systems 2024</h3>
             <p class="project-subtitle" data-i18n="proj4_sub">Computer Vision Tracking System</p>
             <p class="project-desc" data-i18n="proj4_desc">
               Balloon target detection using OpenCV &amp; Haar Cascade trained model. Built autonomous tracking &amp; termination algorithm with stepper and servo motors.
             </p>
-            <div class="project-desc-long" data-i18n="proj4_desc_long" style="display: none;">
-              TEKNOFEST Hava Savunma Sistemleri Yarışması'nda yer alan projenin bilgisayarlı görü yazılımları ile elektronik sistem entegrasyonu süreçleri yürütülmüştür. Geliştirilen sistemin temel amacı, havada bulunan hedef nesneleri (balonları) otonom olarak tespit etmek, takip etmek ve etkisiz hale getirmektir. Bu doğrultuda, nesne tespiti için OpenCV kütüphanesi ve Haar Cascade sınıflandırıcı algoritması kullanılmıştır. Hedef balonların farklı ışık ve arka plan koşullarındaki görüntüleri toplanarak veri seti oluşturulmuş ve makine öğrenmesi modeli eğitilmiştir. Görüntü işleme algoritmasından elde edilen hedef koordinat ve alan verileri fiziksel yönlendirme sistemine aktarılmıştır. Yönlendirme mekanizması, step ve servo motorlar kullanılarak iki eksenli bir hareket kabiliyeti sağlayacak şekilde tasarlanmıştır. Geliştirilen kapalı çevrim kontrol algoritması, kamera vizöründeki hedefin merkeze alınması için motorlara hassas konum komutları göndererek otonom hedef takibi işlevini yerine getirmiştir. Sistem stabil şekilde çalışarak takımın finalist olmasını sağlamıştır.
-            </div>
+            <div class="project-desc-long" data-i18n="proj4_desc_long" style="display: none;"></div>
             <div class="project-images" style="display: none;">
-              <img src="hava-2024/1786711539411.jpg.jpeg" alt="TEKNOFEST Air Defense Systems 2024 view 1">
-              <img src="hava-2024/1786711539461.jpg.jpeg" alt="TEKNOFEST Air Defense Systems 2024 view 2">
-              <img src="hava-2024/1786711539537.jpg.jpeg" alt="TEKNOFEST Air Defense Systems 2024 view 3">
-              <img src="hava-2024/2026-08-14 at 16.23.52.jpeg" alt="TEKNOFEST Air Defense Systems 2024 view 4">
+              <img data-src="hava-2024/1786711539411.jpg.jpeg" alt="TEKNOFEST Air Defense Systems 2024 view 1">
+              <img data-src="hava-2024/1786711539461.jpg.jpeg" alt="TEKNOFEST Air Defense Systems 2024 view 2">
+              <img data-src="hava-2024/1786711539537.jpg.jpeg" alt="TEKNOFEST Air Defense Systems 2024 view 3">
+              <img data-src="hava-2024/2026-08-14 at 16.23.52.jpeg" alt="TEKNOFEST Air Defense Systems 2024 view 4">
             </div>
-
             <div class="project-tags">
               <span class="tag">Raspberry Pi 4</span><span class="tag">OpenCV</span>
               <span class="tag">Python</span><span class="tag">Computer Vision</span>
             </div>
-            <button type="button" class="btn btn-ghost project-details-btn" data-i18n="proj_details_btn">Detayları Gör</button>
+            <div class="project-more">
+              <span data-i18n="proj_details_btn">View details</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </div>
           </div>
         </div>
 
-        <div class="project-card glass-card reveal" id="proj-tnf-mid">
+        <div class="project-card glass-card reveal" id="proj-tnf-mid" role="button" tabindex="0">
           <div class="project-content">
-            <h3 data-i18n="proj5_title">TEKNOFEST — Mid Altitude Rocket 2024</h3>
+            <h3 data-i18n="proj5_title">TEKNOFEST — Mid Altitude Rocket 2022-2023-2024</h3>
             <p class="project-subtitle" data-i18n="proj5_sub">Team Captain — Flight Computer Design</p>
             <p class="project-desc" data-i18n="proj5_desc">
               As team captain, designed the STM32-based MOSFET-triggered Flight Control Computer and payload computer managing recovery, separation, and communication systems.
             </p>
-            <div class="project-desc-long" data-i18n="proj5_desc_long" style="display: none;">
-              Takım kaptanlığı görevinin yürütüldüğü bu projede, roketin tüm aviyonik, haberleşme ve ateşleme işlevlerini yöneten ana uçuş kontrol bilgisayarı ve ikincil görev yükü bilgisayarının elektronik donanım tasarımları gerçekleştirilmiştir. Uçuş kontrol bilgisayarı, STM32 serisi mikrodenetleyiciler tabanlı olarak tasarlanmıştır. Roketin uçuş profilinin kritik aşamalarından olan ayrılma (seperasyon) ve kurtarma (paraşüt açma) sistemlerinin aktivasyonu için güvenilir bir ateşleme devresi kurulmuştur. Bu devre, sensörlerden gelen irtifa ve ivme verilerini işleyen algoritmaların ürettiği sinyallerle MOSFET bileşenlerini tetikleyerek piroteknik mekanizmaları belirlenen irtifalarda doğru bir şekilde çalıştırmıştır. Sistem ayrıca uçuş telemetrisini yer istasyonuna modüle ederek iletme işlevini yerine getirmiştir. Elektronik tasarım ve yazılım geliştirmeye ek olarak, roketin yapısal bütünlüğünü sağlayan mekanik tasarım süreçlerine ve aerodinamik gövdenin kompozit üretim aşamalarına katkı sağlanmıştır. Kritik sistemlerin yedekli mimaride tasarlanması uçuş başarısını artırmıştır.
-            </div>
+            <div class="project-desc-long" data-i18n="proj5_desc_long" style="display: none;"></div>
             <div class="project-images" style="display: none;">
-              <img src="tekno-mid-2024/IMG_20240809_235511 (1).jpg" alt="TEKNOFEST Mid Altitude Rocket 2024 view 1">
-              <img src="tekno-mid-2024/WhatsApp Image 2026-08-11 at 15.38.51 (1).jpeg" alt="TEKNOFEST Mid Altitude Rocket 2024 view 2">
-              <img src="tekno-mid-2024/WhatsApp Image 2026-08-12 at 15.34.34.jpeg" alt="TEKNOFEST Mid Altitude Rocket 2024 view 3">
-              <img src="tekno-mid-2024/WhatsApp Image 2026-08-12 at 15.34.35 (1).jpeg" alt="TEKNOFEST Mid Altitude Rocket 2024 view 4">
-              <img src="tekno-mid-2024/WhatsApp Image 2026-08-12 at 15.34.35 (2).jpeg" alt="TEKNOFEST Mid Altitude Rocket 2024 view 5">
+              <img data-src="tekno-mid-2024/IMG_20240809_235511 (1).jpg" alt="TEKNOFEST Mid Altitude Rocket 2024 view 1">
+              <img data-src="tekno-mid-2024/WhatsApp Image 2026-08-11 at 15.38.51 (1).jpeg" alt="TEKNOFEST Mid Altitude Rocket 2024 view 2">
+              <img data-src="tekno-mid-2024/WhatsApp Image 2026-08-12 at 15.34.34.jpeg" alt="TEKNOFEST Mid Altitude Rocket 2024 view 3">
+              <img data-src="tekno-mid-2024/WhatsApp Image 2026-08-12 at 15.34.35 (1).jpeg" alt="TEKNOFEST Mid Altitude Rocket 2024 view 4">
+              <img data-src="tekno-mid-2024/WhatsApp Image 2026-08-12 at 15.34.35 (2).jpeg" alt="TEKNOFEST Mid Altitude Rocket 2024 view 5">
             </div>
             <div class="project-tags">
               <span class="tag">STM32F103</span><span class="tag">MOSFET</span>
               <span class="tag">Altium</span><span class="tag">SolidWorks</span>
             </div>
-            <button type="button" class="btn btn-ghost project-details-btn" data-i18n="proj_details_btn">Detayları Gör</button>
+            <div class="project-more">
+              <span data-i18n="proj_details_btn">View details</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </div>
           </div>
         </div>
 
-        <div class="project-card glass-card reveal" id="proj-silent">
+        <div class="project-card glass-card reveal" id="proj-silent" role="button" tabindex="0">
           <div class="project-content">
             <h3 data-i18n="proj6_title">Silent Track — 2024</h3>
             <p class="project-subtitle" data-i18n="proj6_sub">Düzce-Bolu R&amp;D Project Market Finalist</p>
             <p class="project-desc" data-i18n="proj6_desc">
               GPS-independent positioning and route tracking using SSIM &amp; INS technologies. Finalist at the Düzce-Bolu R&amp;D Project Market.
             </p>
-            <div class="project-desc-long" data-i18n="proj6_desc_long" style="display: none;">
-              Proje yürütücülüğü üstlenilen SilentTrack sistemi, Küresel Konumlama Sistemi (GPS) sinyallerinin kesildiği veya ulaşılamadığı ortamlarda hava ve kara araçlarının kesintisiz konum tespiti yapabilmesi ve otonom rota takibi gerçekleştirebilmesi amacıyla geliştirilmiştir. Sistem, Yapısal Benzerlik İndeksi Ölçümü (SSIM) kullanan görüntü işleme tabanlı seyrüsefer teknikleri ile Ataletsel Seyrüsefer Sistemini (INS) birleştiren bir sensör füzyonu mimarisine dayanmaktadır. Seyir esnasında araç üzerindeki kameradan alınan anlık görüntüler, önceden sisteme yüklenmiş harita veya uydu görüntüleri ile SSIM algoritması kullanılarak karşılaştırılmakta ve görsel konum referansları elde edilmektedir. Eş zamanlı olarak, Ataletsel Ölçüm Birimi (IMU) sensörlerinden alınan ivme ve jiroskop verileri entegre edilerek INS üzerinden ölü hesaplama (dead reckoning) işlemi uygulanmaktadır. İki veri setinin füzyonu sayesinde sürüklenme (drift) hatası minimize edilmiş, yüksek doğruluklu konum ve yönelim tahmini elde edilmiştir. Proje, Düzce Bolu Ar-Ge Proje Pazarı'nda finale kalmıştır.
-            </div>
+            <div class="project-desc-long" data-i18n="proj6_desc_long" style="display: none;"></div>
             <div class="project-images" style="display: none;">
-              <img src="silent-2024/silentjpg1.jpeg" alt="Silent Track 2024 view 1">
-              <img src="silent-2024/silentjpg2.jpeg" alt="Silent Track 2024 view 2">
+              <img data-src="silent-2024/silentjpg1.jpeg" alt="Silent Track 2024 view 1">
+              <img data-src="silent-2024/silentjpg2.jpeg" alt="Silent Track 2024 view 2">
             </div>
-
             <div class="project-tags">
               <span class="tag">Raspberry Pi 4</span><span class="tag">INS</span>
               <span class="tag">SSIM</span><span class="tag">Python</span>
             </div>
-            <button type="button" class="btn btn-ghost project-details-btn" data-i18n="proj_details_btn">Detayları Gör</button>
+            <div class="project-more">
+              <span data-i18n="proj_details_btn">View details</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </div>
           </div>
         </div>
 
-        <div class="project-card glass-card reveal" id="proj-baykus">
+        <div class="project-card glass-card reveal" id="proj-baykus" role="button" tabindex="0">
           <div class="project-content">
             <h3 data-i18n="proj7_title">Baykuş Guidance Kit — 2024</h3>
             <p class="project-subtitle" data-i18n="proj7_sub">Capstone — ML-based Guidance System</p>
             <p class="project-desc" data-i18n="proj7_desc">
               ML-powered target recognition and tracking guidance kit designed to counter Flare &amp; Chaff countermeasures. Achieved <strong>&gt;95% accuracy</strong> on clean images and <strong>&gt;80%</strong> under countermeasures.
             </p>
-            <div class="project-desc-long" data-i18n="proj7_desc_long" style="display: none;">
-              Baykuş Güdüm Kiti, aerodinamik uçuş kontrol yüzeyleri ve akıllı sensörler entegre edilerek, standart ve güdüm kabiliyeti bulunmayan serbest düşüşlü mühimmatları akıllı mühimmat formuna dönüştürmek üzere tasarlanmış bir bitirme projesidir. Sistemin çekirdeğini, makine öğrenmesi ve bilgisayarlı görü algoritmalarına dayanan elektro-optik hedef tanıma ve takip modülü oluşturmaktadır. Algoritma, hedefin görsel imzasını tanımlayarak otonom yönelme komutları üretmektedir. Projenin en belirgin teknik hedefi, elektronik harp ve fiziksel karşı tedbirlere karşı direnç göstermesidir. Hava araçları tarafından fırlatılan ısı yayıcı (flare) ve radar karıştırıcı (chaff) gibi önleyici sahte hedefleri asıl hedeften ayırt edebilecek özellik çıkarım modelleri eğitilmiştir. Simülasyon ve yazılım testlerinde, makine öğrenmesi modelinin karşı tedbir içermeyen temiz görüntülerde hedefi doğru tespit ve takip etme oranı %95'in üzerinde ölçülmüştür. Görüntü çerçevesine flare veya chaff gibi yanıltıcı unsurların dahil edildiği senaryolarda ise modelin doğruluğu %80 seviyesinin üzerinde kalmıştır.
-            </div>
+            <div class="project-desc-long" data-i18n="proj7_desc_long" style="display: none;"></div>
             <div class="project-images" style="display: none;">
-              <img src="baykus-2024/WhatsApp Image 2026-08-11 at 15.38.50.jpeg" alt="Baykuş Guidance Kit 2024 view 1">
-              <img src="baykus-2024/WhatsApp Image 2026-08-11 at 15.38.51.jpeg" alt="Baykuş Guidance Kit 2024 view 2">
+              <img data-src="baykus-2024/WhatsApp Image 2026-08-11 at 15.38.50.jpeg" alt="Baykuş Guidance Kit 2024 view 1">
+              <img data-src="baykus-2024/WhatsApp Image 2026-08-11 at 15.38.51.jpeg" alt="Baykuş Guidance Kit 2024 view 2">
             </div>
             <div class="project-tags">
               <span class="tag">Raspberry Pi</span><span class="tag">Machine Learning</span>
               <span class="tag">Python</span><span class="tag">Arduino</span>
             </div>
-            <button type="button" class="btn btn-ghost project-details-btn" data-i18n="proj_details_btn">Detayları Gör</button>
+            <div class="project-more">
+              <span data-i18n="proj_details_btn">View details</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </div>
           </div>
         </div>
 
@@ -457,187 +473,146 @@
     </div>
   </section>
 
-  <!-- ELEGAN DIvIDER -->
-  <div style="width: 100%; display: flex; justify-content: center; align-items: center; margin-bottom: 2rem;">
-    <div style="width: 60%; height: 1px; background: linear-gradient(to right, transparent, rgba(59, 130, 246, 0.4), transparent);"></div>
-  </div>
-
   <!-- ─── HARDWARE PROJECTS ─── -->
   <section id="hardware-projects">
     <div class="container">
       <div class="section-header reveal">
         <span class="section-tag" data-i18n="hw_tag">04 / Hardware Designs</span>
-        <h2 class="section-title" data-i18n="hw_title">Profesyonel Donanım Projeleri</h2>
+        <h2 class="section-title" data-i18n="hw_title">Professional Hardware Projects</h2>
       </div>
-      
+
       <div class="projects-grid">
-        <!-- TH753 -->
-        <div class="project-card glass-card reveal">
+
+        <div class="project-card glass-card reveal" id="hw-th753" role="button" tabindex="0">
           <div class="project-content">
-            <h3 data-i18n="hw1_title">Otonom Uçuş Bilgisayarı – TH753</h3>
-            <p class="project-subtitle" data-i18n="hw1_sub">STM32H753 MCU & 4 Katman Tasarım</p>
-            <p class="project-desc" data-i18n="hw1_desc">3X IMU, 2X Barometre, 2X Manyetometre, 10/100 Ethernet Arayüzü.</p>
-            <div class="project-desc-long" data-i18n="hw1_desc_long" style="display: none;">
-              <strong>Özellikler:</strong><br>
-              • STM32H753 MCU<br>
-              • 3X IMU Sensörü, 2X Barometre, 2X Manyetometre<br>
-              • 10/100 Ethernet Arayüzü<br>
-              • 4 Katman Empedans Kontrollü Tasarım<br>
-              • Arayüzler: I2C – SPI – UART – USB – ETHERNET – CAN – ADC
-            </div>
+            <h3 data-i18n="hw1_title">Autonomous Flight Computer – TH753</h3>
+            <p class="project-subtitle" data-i18n="hw1_sub">STM32H753 MCU &amp; 4-Layer Design</p>
+            <p class="project-desc" data-i18n="hw1_desc">3X IMU, 2X Barometer, 2X Magnetometer, 10/100 Ethernet Interface.</p>
+            <div class="project-desc-long" data-i18n="hw1_desc_long" style="display: none;"></div>
             <div class="project-images" style="display: none;">
-              <img src="hardware-projects/pcb_4.jpeg" alt="TH753 autonomous flight computer PCB">
+              <img data-src="hardware-projects/pcb_4.jpeg" alt="TH753 autonomous flight computer PCB">
             </div>
             <div class="project-tags">
               <span class="tag">STM32H7</span><span class="tag">4-Layer</span><span class="tag">Ethernet</span>
             </div>
-            <button type="button" class="btn btn-ghost project-details-btn" data-i18n="proj_details_btn">Detayları Gör</button>
+            <div class="project-more">
+              <span data-i18n="proj_details_btn">View details</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </div>
           </div>
         </div>
 
-        <!-- EX868 -->
-        <div class="project-card glass-card reveal">
+        <div class="project-card glass-card reveal" role="button" tabindex="0">
           <div class="project-content">
-            <h3 data-i18n="hw2_title">Haberleşme Modülü - EX868</h3>
-            <p class="project-subtitle" data-i18n="hw2_sub">XBEE-868 Tabanlı RF Modül</p>
-            <p class="project-desc" data-i18n="hw2_desc">10/80 kbps RF veri Hızı, 10 Km Üzeri İletişim Menzili.</p>
-            <div class="project-desc-long" data-i18n="hw2_desc_long" style="display: none;">
-              <strong>Özellikler:</strong><br>
-              • XBEE-868 Haberleşme Modülü<br>
-              • 10/80 kbps RF veri Hızı<br>
-              • 10 Km Üzeri İletişim Menzili<br>
-              • WIFI Kontrol & Ayarlama<br>
-              • Point to Multipoint DigiMesh
-            </div>
+            <h3 data-i18n="hw2_title">Communication Module - EX868</h3>
+            <p class="project-subtitle" data-i18n="hw2_sub">XBEE-868 Based RF Module</p>
+            <p class="project-desc" data-i18n="hw2_desc">10/80 kbps RF data rate, 10+ Km Communication Range.</p>
+            <div class="project-desc-long" data-i18n="hw2_desc_long" style="display: none;"></div>
             <div class="project-images" style="display: none;">
-              <img src="hardware-projects/pcb_5.jpeg" alt="EX868 RF communication module PCB">
+              <img data-src="hardware-projects/pcb_5.jpeg" alt="EX868 RF communication module PCB">
             </div>
             <div class="project-tags">
               <span class="tag">RF</span><span class="tag">WIFI</span><span class="tag">DigiMesh</span>
             </div>
-            <button type="button" class="btn btn-ghost project-details-btn" data-i18n="proj_details_btn">Detayları Gör</button>
+            <div class="project-more">
+              <span data-i18n="proj_details_btn">View details</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </div>
           </div>
         </div>
 
-        <!-- Smart Switch 140 -->
-        <div class="project-card glass-card reveal">
+        <div class="project-card glass-card reveal" role="button" tabindex="0">
           <div class="project-content">
             <h3 data-i18n="hw3_title">Smart Switch 140</h3>
-            <p class="project-subtitle" data-i18n="hw3_sub">ESP32 Kontrolcülü Akıllı Güç Anahtarı</p>
-            <p class="project-desc" data-i18n="hw3_desc">3S – 6S Giriş Voltajı, 140A Tepe Akımı, 80A Sürekli Akım.</p>
-            <div class="project-desc-long" data-i18n="hw3_desc_long" style="display: none;">
-              <strong>Özellikler:</strong><br>
-              • ESP32 Kontrolcülü Akıllı Güç Anahtarı<br>
-              • 3S – 6S Giriş Voltajı<br>
-              • 140A Tepe Akımı / 80A Sürekli Akım<br>
-              • Bluetooth Kontrol<br>
-              • WIFI Kontrol
-            </div>
+            <p class="project-subtitle" data-i18n="hw3_sub">ESP32 Controlled Smart Power Switch</p>
+            <p class="project-desc" data-i18n="hw3_desc">3S – 6S Input Voltage, 140A Peak Current, 80A Continuous Current.</p>
+            <div class="project-desc-long" data-i18n="hw3_desc_long" style="display: none;"></div>
             <div class="project-images" style="display: none;">
-              <img src="hardware-projects/pcb_6.jpeg" alt="Smart Switch 140 power switch PCB">
+              <img data-src="hardware-projects/pcb_6.jpeg" alt="Smart Switch 140 power switch PCB">
             </div>
             <div class="project-tags">
               <span class="tag">Power</span><span class="tag">ESP32</span><span class="tag">140A</span>
             </div>
-            <button type="button" class="btn btn-ghost project-details-btn" data-i18n="proj_details_btn">Detayları Gör</button>
+            <div class="project-more">
+              <span data-i18n="proj_details_btn">View details</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </div>
           </div>
         </div>
 
-        <!-- PDB_V2 -->
-        <div class="project-card glass-card reveal">
+        <div class="project-card glass-card reveal" role="button" tabindex="0">
           <div class="project-content">
             <h3 data-i18n="hw4_title">PDB_V2</h3>
             <p class="project-subtitle" data-i18n="hw4_sub">Pixhawk Connector Standard PDB</p>
-            <p class="project-desc" data-i18n="hw4_desc">4 Katmanlı Yüksek Akım için Özel Tasarım, 260A Tepe Akımı.</p>
-            <div class="project-desc-long" data-i18n="hw4_desc_long" style="display: none;">
-              <strong>Özellikler:</strong><br>
-              • 4 Katmanlı Yüksek Akım için Özel Tasarım<br>
-              • Pixhawk Connector Standard<br>
-              • 3S – 12S Giriş Voltajı<br>
-              • 260A Tepe Akımı / 180A Sürekli Akım<br>
-              • Ayarlanabilir Geniş Çıkış Gerilimi<br>
-              • Analog & Dijital Akım, Gerilim ve Sıcaklık Sensörleri
-            </div>
+            <p class="project-desc" data-i18n="hw4_desc">4-Layer Special Design for High Current, 260A Peak Current.</p>
+            <div class="project-desc-long" data-i18n="hw4_desc_long" style="display: none;"></div>
             <div class="project-images" style="display: none;">
-              <img src="hardware-projects/pcb_7.jpeg" alt="PDB_V2 power distribution board PCB">
+              <img data-src="hardware-projects/pcb_7.jpeg" alt="PDB_V2 power distribution board PCB">
             </div>
             <div class="project-tags">
               <span class="tag">PDB</span><span class="tag">260A</span><span class="tag">Pixhawk</span>
             </div>
-            <button type="button" class="btn btn-ghost project-details-btn" data-i18n="proj_details_btn">Detayları Gör</button>
+            <div class="project-more">
+              <span data-i18n="proj_details_btn">View details</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </div>
           </div>
         </div>
 
-        <!-- PDB_V1 -->
-        <div class="project-card glass-card reveal">
+        <div class="project-card glass-card reveal" role="button" tabindex="0">
           <div class="project-content">
             <h3 data-i18n="hw5_title">PDB_V1</h3>
-            <p class="project-subtitle" data-i18n="hw5_sub">Yüksek Akım Güç Dağıtım Kartı</p>
-            <p class="project-desc" data-i18n="hw5_desc">3S – 12S Giriş Voltajı, 260A Tepe Akımı, Dijital Sensörler.</p>
-            <div class="project-desc-long" data-i18n="hw5_desc_long" style="display: none;">
-              <strong>Özellikler:</strong><br>
-              • 4 Katmanlı Yüksek Akım için Özel Tasarım<br>
-              • 3S – 12S Giriş Voltajı<br>
-              • 260A Tepe Akımı / 180A Sürekli Akım<br>
-              • Ayarlanabilir Çıkış Gerilimi<br>
-              • Dijital Akım Gerilim Sensörü
-            </div>
+            <p class="project-subtitle" data-i18n="hw5_sub">High Current Power Distribution Board</p>
+            <p class="project-desc" data-i18n="hw5_desc">3S – 12S Input Voltage, 260A Peak Current, Digital Sensors.</p>
+            <div class="project-desc-long" data-i18n="hw5_desc_long" style="display: none;"></div>
             <div class="project-images" style="display: none;">
-              <img src="hardware-projects/pcb_8.jpeg" alt="PDB_V1 power distribution board PCB">
+              <img data-src="hardware-projects/pcb_8.jpeg" alt="PDB_V1 power distribution board PCB">
             </div>
             <div class="project-tags">
               <span class="tag">PDB</span><span class="tag">Power</span>
             </div>
-            <button type="button" class="btn btn-ghost project-details-btn" data-i18n="proj_details_btn">Detayları Gör</button>
+            <div class="project-more">
+              <span data-i18n="proj_details_btn">View details</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </div>
           </div>
         </div>
 
-        <!-- Ethernet Switch and USB Hub -->
-        <div class="project-card glass-card reveal">
+        <div class="project-card glass-card reveal" role="button" tabindex="0">
           <div class="project-content">
-            <h3 data-i18n="hw6_title">Ethernet Switch & Dual USB Hub</h3>
-            <p class="project-subtitle" data-i18n="hw6_sub">Jetson Nano Carrier Board Uyumlu</p>
-            <p class="project-desc" data-i18n="hw6_desc">10/100/1000 Ethernet Switch, 2 Adet 4 Slave USB 2.0 HUB.</p>
-            <div class="project-desc-long" data-i18n="hw6_desc_long" style="display: none;">
-              <strong>Özellikler:</strong><br>
-              • Jetson Nano Carrier Board Uyumlu<br>
-              • 3S – 8S Giriş Voltajı<br>
-              • 4 Katman Empedans Kontrollü Tasarım<br>
-              • 10/100/1000 Ethernet Switch<br>
-              • 2 Adet 4 Slave USB 2.0 HUB
-            </div>
+            <h3 data-i18n="hw6_title">Ethernet Switch &amp; Dual USB Hub</h3>
+            <p class="project-subtitle" data-i18n="hw6_sub">Jetson Nano Carrier Board Compatible</p>
+            <p class="project-desc" data-i18n="hw6_desc">10/100/1000 Ethernet Switch, 2x 4-Slave USB 2.0 HUB.</p>
+            <div class="project-desc-long" data-i18n="hw6_desc_long" style="display: none;"></div>
             <div class="project-images" style="display: none;">
-              <img src="hardware-projects/pcb_9.jpeg" alt="Ethernet Switch and Dual USB Hub PCB">
+              <img data-src="hardware-projects/pcb_9.jpeg" alt="Ethernet Switch and Dual USB Hub PCB">
             </div>
             <div class="project-tags">
               <span class="tag">Ethernet</span><span class="tag">USB Hub</span><span class="tag">Jetson Nano</span>
             </div>
-            <button type="button" class="btn btn-ghost project-details-btn" data-i18n="proj_details_btn">Detayları Gör</button>
+            <div class="project-more">
+              <span data-i18n="proj_details_btn">View details</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </div>
           </div>
         </div>
 
-        <!-- Multi Power Board -->
-        <div class="project-card glass-card reveal">
+        <div class="project-card glass-card reveal" role="button" tabindex="0">
           <div class="project-content">
             <h3 data-i18n="hw7_title">Multi Power Board</h3>
-            <p class="project-subtitle" data-i18n="hw7_sub">Bağımsız Ayarlanabilir Çok Çıkışlı Güç Kartı</p>
-            <p class="project-desc" data-i18n="hw7_desc">3S – 12S Giriş Voltajı, 60A Tepe Akımı, 40A Sürekli Akım.</p>
-            <div class="project-desc-long" data-i18n="hw7_desc_long" style="display: none;">
-              <strong>Özellikler:</strong><br>
-              • Bağımsız Ayarlanabilir Çok Çıkışlı Güç Kartı<br>
-              • 3S – 12S Giriş Voltajı<br>
-              • 60A Tepe Akımı / 40A Sürekli Akım<br>
-              • Ayarlanabilir Çıkış Gerilimi<br>
-              • Dijital Akım Gerilim Sensörü<br>
-              • I2C Arayüzü
-            </div>
+            <p class="project-subtitle" data-i18n="hw7_sub">Independently Adjustable Multi-Output Power Board</p>
+            <p class="project-desc" data-i18n="hw7_desc">3S – 12S Input Voltage, 60A Peak Current, 40A Continuous Current.</p>
+            <div class="project-desc-long" data-i18n="hw7_desc_long" style="display: none;"></div>
             <div class="project-images" style="display: none;">
-              <img src="hardware-projects/pcb_10.jpeg" alt="Multi Power Board PCB">
+              <img data-src="hardware-projects/pcb_10.jpeg" alt="Multi Power Board PCB">
             </div>
             <div class="project-tags">
               <span class="tag">Power</span><span class="tag">I2C</span>
             </div>
-            <button type="button" class="btn btn-ghost project-details-btn" data-i18n="proj_details_btn">Detayları Gör</button>
+            <div class="project-more">
+              <span data-i18n="proj_details_btn">View details</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </div>
           </div>
         </div>
 
@@ -656,7 +631,9 @@
 
         <div class="skill-group glass-card reveal" id="skill-hw">
           <div class="skill-group-header">
-            <span class="skill-group-icon">🔧</span>
+            <span class="skill-group-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+            </span>
             <h3 data-i18n="skill_hw_title">Hardware &amp; Design</h3>
           </div>
           <div class="skill-tags">
@@ -672,7 +649,9 @@
 
         <div class="skill-group glass-card reveal" id="skill-sw">
           <div class="skill-group-header">
-            <span class="skill-group-icon">💻</span>
+            <span class="skill-group-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </span>
             <h3 data-i18n="skill_sw_title">Software &amp; Algorithms</h3>
           </div>
           <div class="skill-tags">
@@ -687,7 +666,9 @@
 
         <div class="skill-group glass-card reveal" id="skill-proto">
           <div class="skill-group-header">
-            <span class="skill-group-icon">🛠️</span>
+            <span class="skill-group-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            </span>
             <h3 data-i18n="skill_tools_title">Tools &amp; Software</h3>
           </div>
           <div class="skill-tags">
@@ -703,15 +684,19 @@
 
         <div class="skill-group glass-card reveal" id="skill-lang">
           <div class="skill-group-header">
-            <span class="skill-group-icon">⚡</span>
+            <span class="skill-group-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            </span>
             <h3 data-i18n="skill_prog_title">Programming Languages</h3>
           </div>
           <div class="skill-tags">
             <span class="skill-tag skill-tag-highlight">C / C++</span>
             <span class="skill-tag skill-tag-highlight">Python</span>
           </div>
-          <div class="skill-group-header" style="margin-top:1.2rem;">
-            <span class="skill-group-icon">📡</span>
+          <div class="skill-group-header skill-group-sub">
+            <span class="skill-group-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+            </span>
             <h3 data-i18n="skill_proto_title">Protocols</h3>
           </div>
           <div class="skill-tags">
@@ -724,7 +709,9 @@
 
         <div class="skill-group glass-card reveal" id="skill-micro">
           <div class="skill-group-header">
-            <span class="skill-group-icon">🖥️</span>
+            <span class="skill-group-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </span>
             <h3 data-i18n="skill_mcu_title">Microcontrollers &amp; Platforms</h3>
           </div>
           <div class="skill-tags">
@@ -736,7 +723,9 @@
 
         <div class="skill-group glass-card reveal" id="skill-soft">
           <div class="skill-group-header">
-            <span class="skill-group-icon">🤝</span>
+            <span class="skill-group-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </span>
             <h3 data-i18n="skill_soft_title">Soft Skills</h3>
           </div>
           <div class="skill-tags">
@@ -759,28 +748,30 @@
         <h2 class="section-title" data-i18n="contact_title">Get in Touch</h2>
       </div>
       <div class="contact-wrapper reveal">
-        <div class="contact-text">
-          <p data-i18n="contact_desc">I am open to exciting opportunities in aerospace, embedded systems, and hardware design. Feel free to reach out.</p>
-        </div>
+        <p class="contact-desc" data-i18n="contact_desc">I am open to exciting opportunities in aerospace, embedded systems, and hardware design. Feel free to reach out.</p>
         <div class="contact-cards">
           <a href="mailto:ysfmrakdeniz@gmail.com" class="contact-card glass-card" id="contact-email-card">
-            <div class="contact-card-icon">✉️</div>
+            <div class="contact-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+            </div>
             <div class="contact-card-info">
               <span class="contact-card-label" data-i18n="contact_email_label">Email</span>
               <span class="contact-card-value">ysfmrakdeniz@gmail.com</span>
             </div>
-            <div class="contact-card-arrow">→</div>
           </a>
-          <a href="https://www.linkedin.com/in/yusuf-emre-akdeniz/" target="_blank" rel="noopener" class="contact-card glass-card">
-            <div class="contact-card-icon">💼</div>
+          <a href="https://www.linkedin.com/in/yusuf-emre-akdeniz/" target="_blank" rel="noopener noreferrer" class="contact-card glass-card">
+            <div class="contact-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </div>
             <div class="contact-card-info">
               <span class="contact-card-label" data-i18n="contact_linkedin_label">LinkedIn</span>
               <span class="contact-card-value">Yusuf Emre Akdeniz</span>
             </div>
-            <div class="contact-card-arrow">→</div>
           </a>
           <div class="contact-card glass-card no-link" id="contact-location-card">
-            <div class="contact-card-icon">📍</div>
+            <div class="contact-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
             <div class="contact-card-info">
               <span class="contact-card-label" data-i18n="contact_loc_label">Location</span>
               <span class="contact-card-value" data-i18n="contact_loc_val">Balıkesir, Turkey</span>
@@ -809,23 +800,21 @@
     </div>
   </div>
 
-  <!-- LIGHTBOX MODAL -->
+  <!-- ─── LIGHTBOX MODAL ─── -->
   <div id="lightbox-modal" class="modal" role="dialog" aria-modal="true" aria-label="Image preview">
     <button type="button" class="close-lightbox" aria-label="Close image preview">&times;</button>
     <img id="lightbox-img" src="" alt="Project image preview">
   </div>
-
-
 
   <!-- ─── FOOTER ─── -->
   <footer>
     <div class="footer-content">
       <span data-i18n="footer_copy">© 2026 Yusuf Emre Akdeniz — Mechatronics Engineer</span>
     </div>
-    <div style="display:flex; justify-content:center; margin-top:1rem;"><img src="https://api.visitorbadge.io/api/visitors?path=ysfmrakdeniz.github.io&label=Ziyaret%C3%A7i&countColor=%233b82f6&labelColor=%231e293b" alt="Ziyaretci Sayaci" style="opacity:0.85; max-width: 100%; height: auto;"></div>
+    <div id="owner-stats" class="owner-stats" hidden></div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js" defer></script>
 
 </body>
 </html>
