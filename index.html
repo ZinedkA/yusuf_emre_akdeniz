@@ -34,11 +34,11 @@
       <!-- Controls group -->
       <div class="nav-controls">
         <!-- Language toggle -->
-        <button class="lang-toggle" id="lang-toggle" aria-label="Toggle language" title="Dil / Language">
+        <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Toggle language" title="Dil / Language">
           <span class="lang-label" id="lang-label">TR</span>
         </button>
         <!-- Theme toggle -->
-        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/>
             <line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
@@ -54,7 +54,7 @@
         <a href="mailto:ysfmrakdeniz@gmail.com" class="nav-cta" id="nav-cta" data-i18n="nav_hire">Hire Me</a>
       </div>
 
-      <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+      <button type="button" class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -116,7 +116,7 @@
       <div class="about-grid">
         <div class="about-text reveal">
           <p data-i18n="about_p1">
-            I am continuing my master\'s degree in Mechatronics Engineering at Düzce University. I have over four years of hands-on experience in avionics system design, rocket technologies, and aerospace hardware development.
+            I am continuing my master's degree in Mechatronics Engineering at Düzce University. I have over four years of hands-on experience in avionics system design, rocket technologies, and aerospace hardware development.
           </p>
           <p data-i18n="about_p2">
             By taking on the responsibilities of Avionics Team Captain and System Designer in TEKNOFEST and IREC competitions, I managed the processes of the projects from the concept stage to operation. Within the scope of these duties, I designed flight computers, telemetry systems, and autonomous control boards.
@@ -129,7 +129,6 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
               ysfmrakdeniz@gmail.com
             </a>
-            <span class="about-link no-hover" style="display: none;">
             <span class="about-link no-hover">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
               <span data-i18n="about_location">Balıkesir, Turkey</span>
@@ -185,10 +184,10 @@
             <div class="exp-header">
               <div class="exp-title-group">
                 <h3 data-i18n="exp1_title">Hardware Design Engineer</h3>
-                <a href="https://www.soylu.com" target="_blank" class="exp-company" style="text-decoration: underline; color: inherit;">Soylu Aerospace A.Ş.</a>
+                <a href="https://www.soylu.com" target="_blank" rel="noopener noreferrer" class="exp-company" style="text-decoration: underline; color: inherit;">Soylu Aerospace A.Ş.</a>
               </div>
               <div class="exp-meta">
-                <span class="exp-date" data-i18n="exp1_date">Nov 2024 — Present</span>
+                <span class="exp-date" data-i18n="exp1_date">Nov 2024 — Sep 2026</span>
                 <span class="exp-location">📍 Düzce</span>
               </div>
             </div>
@@ -223,7 +222,7 @@
             <div class="exp-header">
               <div class="exp-title-group">
                 <h3 data-i18n="exp2_title">Embedded Software &amp; Hardware Design Engineer</h3>
-                <a href="https://www.puhuelectronics.com" target="_blank" class="exp-company" style="text-decoration: underline; color: inherit;">Puhu Electronics A.Ş.</a>
+                <a href="https://www.puhuelectronics.com" target="_blank" rel="noopener noreferrer" class="exp-company" style="text-decoration: underline; color: inherit;">Puhu Electronics A.Ş.</a>
               </div>
               <div class="exp-meta">
                 <span class="exp-date" data-i18n="exp2_date">Jun 2024 — Oct 2024</span>
@@ -266,7 +265,7 @@
             <div class="exp-header">
               <div class="exp-title-group">
                 <h3 data-i18n="exp3_title">Intern Mechatronics Engineer</h3>
-                <a href="https://www.puhuelectronics.com" target="_blank" class="exp-company" style="text-decoration: underline; color: inherit;">Puhu Electronics A.Ş.</a>
+                <a href="https://www.puhuelectronics.com" target="_blank" rel="noopener noreferrer" class="exp-company" style="text-decoration: underline; color: inherit;">Puhu Electronics A.Ş.</a>
               </div>
               <div class="exp-meta">
                 <span class="exp-date" data-i18n="exp3_date">Feb 2024 — May 2024</span>
@@ -305,15 +304,15 @@
               ABD'de gerçekleştirilen Uluslararası Roket Mühendisliği Yarışması'nda (IREC) yer alan roket sisteminin görev yükü modülü geliştirilmiştir. Görev yükünün mekanik yapısı ve aviyonik sistemlerinin uçtan uca tasarımı, prototiplenmesi ve üretim süreçleri tamamlanmıştır. Sistem, yarışma hakemlerinden tam puan almış ve planlanan uçuş görevlerini hata payı sınırları içinde tamamlamıştır. Proje kapsamında kesintisiz veri aktarımı sağlamak amacıyla üç noktalı bir LoRa haberleşme mimarisi tasarlanmıştır. Bu mimari; yer istasyonu, havada bulunan iletimci (röle) modül ve ana görev yükü arasında çift yönlü veri akışı sağlamaktadır. Uçuş esnasında görev yükü üzerinde bulunan sensörlerden elde edilen Küresel Konumlama Sistemi (GPS) koordinatları, Ataletsel Ölçüm Birimi (IMU) verileri ve sistem durum mesajları gerçek zamanlı olarak yer istasyonuna aktarılmıştır. Bu altyapı, telemetri verilerinin yüksek irtifada ve zorlu radyo frekansı koşullarında kayıpsız iletilmesini sağlamak üzere optimize edilmiştir. Ek olarak, görev yükünün roket içi mekanik entegrasyonu yüksek ivmelenme ve titreşim koşullarına dayanacak şekilde üretilmiştir.
             </div>
             <div class="project-images" style="display: none;">
-              <img src="irec-2025/Gemini_Generated_Image_8rgcrk8rgcrk8rgc.png" style="height: 120px; border-radius: 8px; cursor: pointer; object-fit: cover;" onclick="document.getElementById('project-modal').style.display='flex'; document.getElementById('modal-img').src=this.src;">
-              <img src="irec-2025/IMG_20250511_235259.jpg" style="height: 120px; border-radius: 8px; cursor: pointer; object-fit: cover;" onclick="document.getElementById('project-modal').style.display='flex'; document.getElementById('modal-img').src=this.src;">
-              <img src="irec-2025/IMG_20250512_012241.jpeg" style="height: 120px; border-radius: 8px; cursor: pointer; object-fit: cover;" onclick="document.getElementById('project-modal').style.display='flex'; document.getElementById('modal-img').src=this.src;">
+              <img src="irec-2025/Gemini_Generated_Image_8rgcrk8rgcrk8rgc.png" alt="IREC 2025 payload concept">
+              <img src="irec-2025/IMG_20250511_235259.jpg" alt="IREC 2025 avionics assembly">
+              <img src="irec-2025/IMG_20250512_012241.jpeg" alt="IREC 2025 hardware detail">
             </div>
             <div class="project-tags">
               <span class="tag">ESP32-S3</span><span class="tag">LoRa</span>
               <span class="tag">C/C++</span><span class="tag">Altium</span>
             </div>
-            <button class="btn btn-ghost" data-i18n="proj_details_btn" style="margin-top: 15px; width: 100%; pointer-events: none;">Detayları Gör</button>
+            <button type="button" class="btn btn-ghost project-details-btn" data-i18n="proj_details_btn">Detayları Gör</button>
           </div>
         </div>
 
@@ -328,13 +327,13 @@
               TEKNOFEST Yüksek İrtifa Roket Yarışması kapsamında, Aviyonik Takım Kaptanı olarak roket görev yükünün donanım ve yazılım sistemlerinin geliştirilmesine liderlik edilmiştir. Görev yükünün aviyonik kart tasarımı, gömülü yazılım geliştirme aşamaları ve üretim süreçleri bizzat yürütülmüştür. Bu projenin temel özgün görevi, uydu konumlama verisine bağımlı kalmadan uçuş yörüngesini ve tahmini iniş noktasını hesaplayabilen bir sistemin geliştirilmesidir. Sistem, Ataletsel Ölçüm Birimi (IMU) üzerinden alınan ivme ve açısal hız verilerini kullanarak anlık konum, hız ve yönelim hesaplamaları gerçekleştirmektedir. Elde edilen uçuş dinamiği parametreleri algoritmik olarak işlenmiş ve roketin paraşüt açılma sonrasındaki balistik düşüş profili modellenerek tahmini iniş noktası koordinatları türetilmiştir. Hesaplanan bu koordinatlar, standart uçuş telemetri verileri (irtifa, sıcaklık, basınç, batarya durumu) ile paketlenerek yer istasyonuna kesintisiz bir şekilde aktarılmıştır. Uçuş testleri esnasında sistem yüksek doğrulukla çalışarak kurtarma ekiplerinin roketin düştüğü bölgeyi hızlıca tespit etmesine olanak tanımıştır.
             </div>
             <div class="project-images" style="display: none;">
-              <img src="tekno-high-2025/WhatsApp Image 2026-08-12 at 15.34.35.jpeg" style="height: 120px; border-radius: 8px; cursor: pointer; object-fit: cover;" onclick="document.getElementById('project-modal').style.display='flex'; document.getElementById('modal-img').src=this.src;">
+              <img src="tekno-high-2025/WhatsApp Image 2026-08-12 at 15.34.35.jpeg" alt="TEKNOFEST High Altitude Rocket 2025 avionics">
             </div>
             <div class="project-tags">
               <span class="tag">ESP32-S3</span><span class="tag">Sensor Fusion</span>
               <span class="tag">LoRa</span><span class="tag">Telemetry</span>
             </div>
-            <button class="btn btn-ghost" data-i18n="proj_details_btn" style="margin-top: 15px; width: 100%; pointer-events: none;">Detayları Gör</button>
+            <button type="button" class="btn btn-ghost project-details-btn" data-i18n="proj_details_btn">Detayları Gör</button>
           </div>
         </div>
 
@@ -349,13 +348,13 @@
               TEKNOFEST Sualtı Sistemleri yarışması için tasarlanan ve tamamen otonom olarak görev yapabilen Sualtı Roket Aracının ana uçuş ve dalış kontrol kartı tasarlanmıştır. Yarışma şartnamesinde belirtilen derinlik, sızdırmazlık ve görev isterlerini karşılamak üzere geliştirilen sistemde, çevresel verileri okumak için analog sensörler kullanılmıştır. Su altı ortamının getirdiği elektriksel gürültü ve düşük sinyal seviyeleri sorununu çözmek amacıyla, sensörlerden elde edilen ham analog sinyaller işlemsel yükselteç (Opamp) devreleri üzerinden geçirilerek filtrelenmiş ve genlikleri ayarlanmıştır. Ardından, Analog-Dijital Dönüştürücü (ADC) birimleri kullanılarak bu sinyallerin yüksek çözünürlüklü dijital verilere dönüşümü sağlanmıştır. Aracın tahrik ve yönlendirme sistemleri, Fırçasız DC (BLDC) motorlar ve su altı koşullarına uygun servo motorlar kullanılarak inşa edilmiştir. Geliştirilen kontrol kartı, sensör verilerini işleyerek bu motorları otonom seyrüsefer algoritmalarına uygun olarak sürmüştür. Üretilen roket, deniz koşullarında başarıyla test edilmiş ve yarışmada finalist statüsüne ulaşmıştır.
             </div>
             <div class="project-images" style="display: none;">
-              <img src="tekno-sub-2025/IMG_20250827_000604.jpg" style="height: 120px; border-radius: 8px; cursor: pointer; object-fit: cover;" onclick="document.getElementById('project-modal').style.display='flex'; document.getElementById('modal-img').src=this.src;">
+              <img src="tekno-sub-2025/IMG_20250827_000604.jpg" alt="TEKNOFEST Underwater Rocket 2025">
             </div>
             <div class="project-tags">
               <span class="tag">ESP32-S3</span><span class="tag">BLDC</span>
               <span class="tag">ADC</span><span class="tag">Altium</span>
             </div>
-            <button class="btn btn-ghost" data-i18n="proj_details_btn" style="margin-top: 15px; width: 100%; pointer-events: none;">Detayları Gör</button>
+            <button type="button" class="btn btn-ghost project-details-btn" data-i18n="proj_details_btn">Detayları Gör</button>
           </div>
         </div>
 
@@ -370,17 +369,17 @@
               TEKNOFEST Hava Savunma Sistemleri Yarışması'nda yer alan projenin bilgisayarlı görü yazılımları ile elektronik sistem entegrasyonu süreçleri yürütülmüştür. Geliştirilen sistemin temel amacı, havada bulunan hedef nesneleri (balonları) otonom olarak tespit etmek, takip etmek ve etkisiz hale getirmektir. Bu doğrultuda, nesne tespiti için OpenCV kütüphanesi ve Haar Cascade sınıflandırıcı algoritması kullanılmıştır. Hedef balonların farklı ışık ve arka plan koşullarındaki görüntüleri toplanarak veri seti oluşturulmuş ve makine öğrenmesi modeli eğitilmiştir. Görüntü işleme algoritmasından elde edilen hedef koordinat ve alan verileri fiziksel yönlendirme sistemine aktarılmıştır. Yönlendirme mekanizması, step ve servo motorlar kullanılarak iki eksenli bir hareket kabiliyeti sağlayacak şekilde tasarlanmıştır. Geliştirilen kapalı çevrim kontrol algoritması, kamera vizöründeki hedefin merkeze alınması için motorlara hassas konum komutları göndererek otonom hedef takibi işlevini yerine getirmiştir. Sistem stabil şekilde çalışarak takımın finalist olmasını sağlamıştır.
             </div>
             <div class="project-images" style="display: none;">
-              <img src="hava-2024/1786711539411.jpg.jpeg" style="height: 120px; border-radius: 8px; cursor: pointer; object-fit: cover;" onclick="document.getElementById('project-modal').style.display='flex'; document.getElementById('modal-img').src=this.src;">
-              <img src="hava-2024/1786711539461.jpg.jpeg" style="height: 120px; border-radius: 8px; cursor: pointer; object-fit: cover;" onclick="document.getElementById('project-modal').style.display='flex'; document.getElementById('modal-img').src=this.src;">
-              <img src="hava-2024/1786711539537.jpg.jpeg" style="height: 120px; border-radius: 8px; cursor: pointer; object-fit: cover;" onclick="document.getElementById('project-modal').style.display='flex'; document.getElementById('modal-img').src=this.src;">
-              <img src="hava-2024/2026-08-14 at 16.23.52.jpeg" style="height: 120px; border-radius: 8px; cursor: pointer; object-fit: cover;" onclick="document.getElementById('project-modal').style.display='flex'; document.getElementById('modal-img').src=this.src;">
+              <img src="hava-2024/1786711539411.jpg.jpeg" alt="TEKNOFEST Air Defense Systems 2024 view 1">
+              <img src="hava-2024/1786711539461.jpg.jpeg" alt="TEKNOFEST Air Defense Systems 2024 view 2">
+              <img src="hava-2024/1786711539537.jpg.jpeg" alt="TEKNOFEST Air Defense Systems 2024 view 3">
+              <img src="hava-2024/2026-08-14 at 16.23.52.jpeg" alt="TEKNOFEST Air Defense Systems 2024 view 4">
             </div>
 
             <div class="project-tags">
               <span class="tag">Raspberry Pi 4</span><span class="tag">OpenCV</span>
               <span class="tag">Python</span><span class="tag">Computer Vision</span>
             </div>
-            <button class="btn btn-ghost" data-i18n="proj_details_btn" style="margin-top: 15px; width: 100%; pointer-events: none;">Detayları Gör</button>
+            <button type="button" class="btn btn-ghost project-details-btn" data-i18n="proj_details_btn">Detayları Gör</button>
           </div>
         </div>
 
@@ -395,17 +394,17 @@
               Takım kaptanlığı görevinin yürütüldüğü bu projede, roketin tüm aviyonik, haberleşme ve ateşleme işlevlerini yöneten ana uçuş kontrol bilgisayarı ve ikincil görev yükü bilgisayarının elektronik donanım tasarımları gerçekleştirilmiştir. Uçuş kontrol bilgisayarı, STM32 serisi mikrodenetleyiciler tabanlı olarak tasarlanmıştır. Roketin uçuş profilinin kritik aşamalarından olan ayrılma (seperasyon) ve kurtarma (paraşüt açma) sistemlerinin aktivasyonu için güvenilir bir ateşleme devresi kurulmuştur. Bu devre, sensörlerden gelen irtifa ve ivme verilerini işleyen algoritmaların ürettiği sinyallerle MOSFET bileşenlerini tetikleyerek piroteknik mekanizmaları belirlenen irtifalarda doğru bir şekilde çalıştırmıştır. Sistem ayrıca uçuş telemetrisini yer istasyonuna modüle ederek iletme işlevini yerine getirmiştir. Elektronik tasarım ve yazılım geliştirmeye ek olarak, roketin yapısal bütünlüğünü sağlayan mekanik tasarım süreçlerine ve aerodinamik gövdenin kompozit üretim aşamalarına katkı sağlanmıştır. Kritik sistemlerin yedekli mimaride tasarlanması uçuş başarısını artırmıştır.
             </div>
             <div class="project-images" style="display: none;">
-              <img src="tekno-mid-2024/IMG_20240809_235511 (1).jpg" style="height: 120px; border-radius: 8px; cursor: pointer; object-fit: cover;" onclick="document.getElementById('project-modal').style.display='flex'; document.getElementById('modal-img').src=this.src;">
-              <img src="tekno-mid-2024/WhatsApp Image 2026-08-11 at 15.38.51 (1).jpeg" style="height: 120px; border-radius: 8px; cursor: pointer; object-fit: cover;" onclick="document.getElementById('project-modal').style.display='flex'; document.getElementById('modal-img').src=this.src;">
-              <img src="tekno-mid-2024/WhatsApp Image 2026-08-12 at 15.34.34.jpeg" style="height: 120px; border-radius: 8px; cursor: pointer; object-fit: cover;" onclick="document.getElementById('project-modal').style.display='flex'; document.getElementById('modal-img').src=this.src;">
-              <img src="tekno-mid-2024/WhatsApp Image 2026-08-12 at 15.34.35 (1).jpeg" style="height: 120px; border-radius: 8px; cursor: pointer; object-fit: cover;" onclick="document.getElementById('project-modal').style.display='flex'; document.getElementById('modal-img').src=this.src;">
-              <img src="tekno-mid-2024/WhatsApp Image 2026-08-12 at 15.34.35 (2).jpeg" style="height: 120px; border-radius: 8px; cursor: pointer; object-fit: cover;" onclick="document.getElementById('project-modal').style.display='flex'; document.getElementById('modal-img').src=this.src;">
+              <img src="tekno-mid-2024/IMG_20240809_235511 (1).jpg" alt="TEKNOFEST Mid Altitude Rocket 2024 view 1">
+              <img src="tekno-mid-2024/WhatsApp Image 2026-08-11 at 15.38.51 (1).jpeg" alt="TEKNOFEST Mid Altitude Rocket 2024 view 2">
+              <img src="tekno-mid-2024/WhatsApp Image 2026-08-12 at 15.34.34.jpeg" alt="TEKNOFEST Mid Altitude Rocket 2024 view 3">
+              <img src="tekno-mid-2024/WhatsApp Image 2026-08-12 at 15.34.35 (1).jpeg" alt="TEKNOFEST Mid Altitude Rocket 2024 view 4">
+              <img src="tekno-mid-2024/WhatsApp Image 2026-08-12 at 15.34.35 (2).jpeg" alt="TEKNOFEST Mid Altitude Rocket 2024 view 5">
             </div>
             <div class="project-tags">
               <span class="tag">STM32F103</span><span class="tag">MOSFET</span>
               <span class="tag">Altium</span><span class="tag">SolidWorks</span>
             </div>
-            <button class="btn btn-ghost" data-i18n="proj_details_btn" style="margin-top: 15px; width: 100%; pointer-events: none;">Detayları Gör</button>
+            <button type="button" class="btn btn-ghost project-details-btn" data-i18n="proj_details_btn">Detayları Gör</button>
           </div>
         </div>
 
@@ -420,15 +419,15 @@
               Proje yürütücülüğü üstlenilen SilentTrack sistemi, Küresel Konumlama Sistemi (GPS) sinyallerinin kesildiği veya ulaşılamadığı ortamlarda hava ve kara araçlarının kesintisiz konum tespiti yapabilmesi ve otonom rota takibi gerçekleştirebilmesi amacıyla geliştirilmiştir. Sistem, Yapısal Benzerlik İndeksi Ölçümü (SSIM) kullanan görüntü işleme tabanlı seyrüsefer teknikleri ile Ataletsel Seyrüsefer Sistemini (INS) birleştiren bir sensör füzyonu mimarisine dayanmaktadır. Seyir esnasında araç üzerindeki kameradan alınan anlık görüntüler, önceden sisteme yüklenmiş harita veya uydu görüntüleri ile SSIM algoritması kullanılarak karşılaştırılmakta ve görsel konum referansları elde edilmektedir. Eş zamanlı olarak, Ataletsel Ölçüm Birimi (IMU) sensörlerinden alınan ivme ve jiroskop verileri entegre edilerek INS üzerinden ölü hesaplama (dead reckoning) işlemi uygulanmaktadır. İki veri setinin füzyonu sayesinde sürüklenme (drift) hatası minimize edilmiş, yüksek doğruluklu konum ve yönelim tahmini elde edilmiştir. Proje, Düzce Bolu Ar-Ge Proje Pazarı'nda finale kalmıştır.
             </div>
             <div class="project-images" style="display: none;">
-              <img src="silent-2024/silentjpg1.jpeg" style="height: 120px; border-radius: 8px; cursor: pointer; object-fit: cover;" onclick="document.getElementById('project-modal').style.display='flex'; document.getElementById('modal-img').src=this.src;">
-              <img src="silent-2024/silentjpg2.jpeg" style="height: 120px; border-radius: 8px; cursor: pointer; object-fit: cover;" onclick="document.getElementById('project-modal').style.display='flex'; document.getElementById('modal-img').src=this.src;">
+              <img src="silent-2024/silentjpg1.jpeg" alt="Silent Track 2024 view 1">
+              <img src="silent-2024/silentjpg2.jpeg" alt="Silent Track 2024 view 2">
             </div>
 
             <div class="project-tags">
               <span class="tag">Raspberry Pi 4</span><span class="tag">INS</span>
               <span class="tag">SSIM</span><span class="tag">Python</span>
             </div>
-            <button class="btn btn-ghost" data-i18n="proj_details_btn" style="margin-top: 15px; width: 100%; pointer-events: none;">Detayları Gör</button>
+            <button type="button" class="btn btn-ghost project-details-btn" data-i18n="proj_details_btn">Detayları Gör</button>
           </div>
         </div>
 
@@ -443,14 +442,14 @@
               Baykuş Güdüm Kiti, aerodinamik uçuş kontrol yüzeyleri ve akıllı sensörler entegre edilerek, standart ve güdüm kabiliyeti bulunmayan serbest düşüşlü mühimmatları akıllı mühimmat formuna dönüştürmek üzere tasarlanmış bir bitirme projesidir. Sistemin çekirdeğini, makine öğrenmesi ve bilgisayarlı görü algoritmalarına dayanan elektro-optik hedef tanıma ve takip modülü oluşturmaktadır. Algoritma, hedefin görsel imzasını tanımlayarak otonom yönelme komutları üretmektedir. Projenin en belirgin teknik hedefi, elektronik harp ve fiziksel karşı tedbirlere karşı direnç göstermesidir. Hava araçları tarafından fırlatılan ısı yayıcı (flare) ve radar karıştırıcı (chaff) gibi önleyici sahte hedefleri asıl hedeften ayırt edebilecek özellik çıkarım modelleri eğitilmiştir. Simülasyon ve yazılım testlerinde, makine öğrenmesi modelinin karşı tedbir içermeyen temiz görüntülerde hedefi doğru tespit ve takip etme oranı %95'in üzerinde ölçülmüştür. Görüntü çerçevesine flare veya chaff gibi yanıltıcı unsurların dahil edildiği senaryolarda ise modelin doğruluğu %80 seviyesinin üzerinde kalmıştır.
             </div>
             <div class="project-images" style="display: none;">
-              <img src="baykus-2024/WhatsApp Image 2026-08-11 at 15.38.50.jpeg" style="height: 120px; border-radius: 8px; cursor: pointer; object-fit: cover;" onclick="document.getElementById('project-modal').style.display='flex'; document.getElementById('modal-img').src=this.src;">
-              <img src="baykus-2024/WhatsApp Image 2026-08-11 at 15.38.51.jpeg" style="height: 120px; border-radius: 8px; cursor: pointer; object-fit: cover;" onclick="document.getElementById('project-modal').style.display='flex'; document.getElementById('modal-img').src=this.src;">
+              <img src="baykus-2024/WhatsApp Image 2026-08-11 at 15.38.50.jpeg" alt="Baykuş Guidance Kit 2024 view 1">
+              <img src="baykus-2024/WhatsApp Image 2026-08-11 at 15.38.51.jpeg" alt="Baykuş Guidance Kit 2024 view 2">
             </div>
             <div class="project-tags">
               <span class="tag">Raspberry Pi</span><span class="tag">Machine Learning</span>
               <span class="tag">Python</span><span class="tag">Arduino</span>
             </div>
-            <button class="btn btn-ghost" data-i18n="proj_details_btn" style="margin-top: 15px; width: 100%; pointer-events: none;">Detayları Gör</button>
+            <button type="button" class="btn btn-ghost project-details-btn" data-i18n="proj_details_btn">Detayları Gör</button>
           </div>
         </div>
 
@@ -467,7 +466,7 @@
   <section id="hardware-projects">
     <div class="container">
       <div class="section-header reveal">
-        <span class="section-tag" data-i18n="hw_tag">03.5 / Donanım Tasarımları</span>
+        <span class="section-tag" data-i18n="hw_tag">04 / Hardware Designs</span>
         <h2 class="section-title" data-i18n="hw_title">Profesyonel Donanım Projeleri</h2>
       </div>
       
@@ -487,12 +486,12 @@
               • Arayüzler: I2C – SPI – UART – USB – ETHERNET – CAN – ADC
             </div>
             <div class="project-images" style="display: none;">
-              <img src="hardware-projects/pcb_4.jpeg">
+              <img src="hardware-projects/pcb_4.jpeg" alt="TH753 autonomous flight computer PCB">
             </div>
             <div class="project-tags">
               <span class="tag">STM32H7</span><span class="tag">4-Layer</span><span class="tag">Ethernet</span>
             </div>
-            <button class="btn btn-ghost" data-i18n="proj_details_btn" style="margin-top: 15px; width: 100%;">Detayları Gör</button>
+            <button type="button" class="btn btn-ghost project-details-btn" data-i18n="proj_details_btn">Detayları Gör</button>
           </div>
         </div>
 
@@ -511,12 +510,12 @@
               • Point to Multipoint DigiMesh
             </div>
             <div class="project-images" style="display: none;">
-              <img src="hardware-projects/pcb_5.jpeg">
+              <img src="hardware-projects/pcb_5.jpeg" alt="EX868 RF communication module PCB">
             </div>
             <div class="project-tags">
               <span class="tag">RF</span><span class="tag">WIFI</span><span class="tag">DigiMesh</span>
             </div>
-            <button class="btn btn-ghost" data-i18n="proj_details_btn" style="margin-top: 15px; width: 100%; pointer-events: none;">Detayları Gör</button>
+            <button type="button" class="btn btn-ghost project-details-btn" data-i18n="proj_details_btn">Detayları Gör</button>
           </div>
         </div>
 
@@ -535,12 +534,12 @@
               • WIFI Kontrol
             </div>
             <div class="project-images" style="display: none;">
-              <img src="hardware-projects/pcb_6.jpeg">
+              <img src="hardware-projects/pcb_6.jpeg" alt="Smart Switch 140 power switch PCB">
             </div>
             <div class="project-tags">
               <span class="tag">Power</span><span class="tag">ESP32</span><span class="tag">140A</span>
             </div>
-            <button class="btn btn-ghost" data-i18n="proj_details_btn" style="margin-top: 15px; width: 100%; pointer-events: none;">Detayları Gör</button>
+            <button type="button" class="btn btn-ghost project-details-btn" data-i18n="proj_details_btn">Detayları Gör</button>
           </div>
         </div>
 
@@ -560,12 +559,12 @@
               • Analog & Dijital Akım, Gerilim ve Sıcaklık Sensörleri
             </div>
             <div class="project-images" style="display: none;">
-              <img src="hardware-projects/pcb_7.jpeg">
+              <img src="hardware-projects/pcb_7.jpeg" alt="PDB_V2 power distribution board PCB">
             </div>
             <div class="project-tags">
               <span class="tag">PDB</span><span class="tag">260A</span><span class="tag">Pixhawk</span>
             </div>
-            <button class="btn btn-ghost" data-i18n="proj_details_btn" style="margin-top: 15px; width: 100%; pointer-events: none;">Detayları Gör</button>
+            <button type="button" class="btn btn-ghost project-details-btn" data-i18n="proj_details_btn">Detayları Gör</button>
           </div>
         </div>
 
@@ -584,12 +583,12 @@
               • Dijital Akım Gerilim Sensörü
             </div>
             <div class="project-images" style="display: none;">
-              <img src="hardware-projects/pcb_8.jpeg">
+              <img src="hardware-projects/pcb_8.jpeg" alt="PDB_V1 power distribution board PCB">
             </div>
             <div class="project-tags">
               <span class="tag">PDB</span><span class="tag">Power</span>
             </div>
-            <button class="btn btn-ghost" data-i18n="proj_details_btn" style="margin-top: 15px; width: 100%; pointer-events: none;">Detayları Gör</button>
+            <button type="button" class="btn btn-ghost project-details-btn" data-i18n="proj_details_btn">Detayları Gör</button>
           </div>
         </div>
 
@@ -608,12 +607,12 @@
               • 2 Adet 4 Slave USB 2.0 HUB
             </div>
             <div class="project-images" style="display: none;">
-              <img src="hardware-projects/pcb_9.jpeg">
+              <img src="hardware-projects/pcb_9.jpeg" alt="Ethernet Switch and Dual USB Hub PCB">
             </div>
             <div class="project-tags">
               <span class="tag">Ethernet</span><span class="tag">USB Hub</span><span class="tag">Jetson Nano</span>
             </div>
-            <button class="btn btn-ghost" data-i18n="proj_details_btn" style="margin-top: 15px; width: 100%; pointer-events: none;">Detayları Gör</button>
+            <button type="button" class="btn btn-ghost project-details-btn" data-i18n="proj_details_btn">Detayları Gör</button>
           </div>
         </div>
 
@@ -633,12 +632,12 @@
               • I2C Arayüzü
             </div>
             <div class="project-images" style="display: none;">
-              <img src="hardware-projects/pcb_10.jpeg">
+              <img src="hardware-projects/pcb_10.jpeg" alt="Multi Power Board PCB">
             </div>
             <div class="project-tags">
               <span class="tag">Power</span><span class="tag">I2C</span>
             </div>
-            <button class="btn btn-ghost" data-i18n="proj_details_btn" style="margin-top: 15px; width: 100%; pointer-events: none;">Detayları Gör</button>
+            <button type="button" class="btn btn-ghost project-details-btn" data-i18n="proj_details_btn">Detayları Gör</button>
           </div>
         </div>
 
@@ -650,7 +649,7 @@
   <section id="skills">
     <div class="container">
       <div class="section-header reveal">
-        <span class="section-tag" data-i18n="skills_tag">04 / Skills</span>
+        <span class="section-tag" data-i18n="skills_tag">05 / Skills</span>
         <h2 class="section-title" data-i18n="skills_title">Technical Arsenal</h2>
       </div>
       <div class="skills-grid">
@@ -756,7 +755,7 @@
   <section id="contact">
     <div class="container">
       <div class="section-header reveal">
-        <span class="section-tag" data-i18n="contact_tag">05 / Contact</span>
+        <span class="section-tag" data-i18n="contact_tag">06 / Contact</span>
         <h2 class="section-title" data-i18n="contact_title">Get in Touch</h2>
       </div>
       <div class="contact-wrapper reveal">
@@ -793,38 +792,27 @@
   </section>
 
   <!-- ─── PROJECT MODAL ─── -->
-  <div id="project-modal" class="modal">
-    <div class="modal-content glass-card" style="max-width: 900px; padding: 2rem; width: 90%; max-height: 90vh; display: flex; flex-direction: column;">
-      <span class="close-modal">&times;</span>
-      <h3 id="modal-title" style="margin-bottom: 1rem; font-size: 1.5rem; color: #3b82f6; flex-shrink: 0;"></h3>
-      
-      <div style="flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 1.5rem; padding-right: 10px;">
-        <p id="modal-desc" style="line-height: 1.6; opacity: 0.9; margin: 0;"></p>
-        
-        <div id="modal-gallery" style="
-            display: flex; 
-            gap: 15px; 
-            overflow-x: auto; 
-            scroll-snap-type: x mandatory; 
-            padding-bottom: 10px;
-            flex-shrink: 0;
-            scrollbar-width: thin;
-        ">
-        </div>
+  <div id="project-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-content glass-card">
+      <button type="button" class="close-modal" aria-label="Close modal">&times;</button>
+      <h3 id="modal-title"></h3>
+
+      <div class="modal-body">
+        <p id="modal-desc"></p>
+        <div id="modal-gallery"></div>
       </div>
 
-      <div class="modal-nav" style="display: flex; justify-content: space-between; margin-top: 1.5rem; flex-shrink: 0;">
-        <button id="modal-prev" class="btn btn-ghost" data-i18n="modal_prev" style="padding: 0.5rem 1rem;">&#8592; Previous</button>
-        <button id="modal-next" class="btn btn-ghost" data-i18n="modal_next" style="padding: 0.5rem 1rem;">Next &#8594;</button>
+      <div class="modal-nav">
+        <button type="button" id="modal-prev" class="btn btn-ghost" data-i18n="modal_prev">&#8592; Previous</button>
+        <button type="button" id="modal-next" class="btn btn-ghost" data-i18n="modal_next">Next &#8594;</button>
       </div>
     </div>
   </div>
 
   <!-- LIGHTBOX MODAL -->
-  <div id="lightbox-modal" class="modal" style="z-index: 10000; align-items: center; justify-content: center; background: rgba(0,0,0,0.85);">
-    <span class="close-lightbox" style="position: absolute; top: 20px; right: 30px; font-size: 2.5rem; color: #fff; cursor: pointer; z-index: 10001;">&times;</span>
-    <img id="lightbox-img" src="" style="max-width: 95%; max-height: 95vh; object-fit: contain; border-radius: 4px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
-  </div>
+  <div id="lightbox-modal" class="modal" role="dialog" aria-modal="true" aria-label="Image preview">
+    <button type="button" class="close-lightbox" aria-label="Close image preview">&times;</button>
+    <img id="lightbox-img" src="" alt="Project image preview">
   </div>
 
 
@@ -834,7 +822,7 @@
     <div class="footer-content">
       <span data-i18n="footer_copy">© 2026 Yusuf Emre Akdeniz — Mechatronics Engineer</span>
     </div>
-    <div style="display:flex; justify-content:center; margin-top:1rem;"><img src="https://api.visitorbadge.io/api/visitors?path=ysfmrakdeniz.github.io&label=Ziyaret%C3%A7i&countColor=%233b82f6&labelColor=%231e293b" alt="Ziyaretci Sayaci" style="opacity:0.85;"></div>
+    <div style="display:flex; justify-content:center; margin-top:1rem;"><img src="https://api.visitorbadge.io/api/visitors?path=ysfmrakdeniz.github.io&label=Ziyaret%C3%A7i&countColor=%233b82f6&labelColor=%231e293b" alt="Ziyaretci Sayaci" style="opacity:0.85; max-width: 100%; height: auto;"></div>
   </footer>
 
   <script src="script.js"></script>

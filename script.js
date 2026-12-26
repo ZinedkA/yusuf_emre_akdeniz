@@ -53,7 +53,7 @@ const TRANSLATIONS = {
     exp1_date:  'Nov 2024 — Sep 2026',
     exp1_b1: 'Developed STM32H753-based Autonomous Flight Control Board for VTOL and drone platforms.',
     exp1_b2: 'Designed expansion boards featuring Ethernet switches, USB hubs, and Cube Orange interfaces.',
-    exp1_b3: 'Developed a Static Thrust Test System with custom software and an automated battery charge/discharge station.',
+    exp1_b3: 'Developed adjustable multi-output Power Distribution Board with 260 A current capacity.',
     exp1_b4: 'Developed a buck regulator supporting 6-60V input voltage.',
     exp1_b5: 'Designed an expansion board featuring an Ethernet switch and USB hub.',
     exp1_b6: 'Designed an expansion board for Cube Orange.',
@@ -63,8 +63,8 @@ const TRANSLATIONS = {
     exp1_b10: 'Developed an automatic battery charge/discharge station.',
     exp2_title: 'Embedded Software & Hardware Design Engineer',
     exp2_date:  'Jun 2024 — Oct 2024',
-    exp2_b1: 'Developed flight computer architecture and telemetry modules.',
-    exp2_b2: 'Integrated and tested autonomous control algorithms.',
+    exp2_b1: 'Designed various PCBs for healthcare products.',
+    exp2_b2: 'Developed Linux applications on embedded systems.',
     exp2_b3: 'Carried out mechanical design and prototype production for medical devices.',
     exp2_b4: 'Conducted various laboratory tests (DC load, oscilloscope).',
     exp2_b5: 'Worked on the PCB assembly line.',
@@ -173,6 +173,7 @@ const TRANSLATIONS = {
     contact_title:      'Get in Touch',
     contact_desc:       'I am open to exciting opportunities in aerospace, embedded systems, and hardware design. Feel free to reach out.',
     contact_email_label:'Email',
+    contact_linkedin_label: 'LinkedIn',
     contact_phone_label:'Phone',
     contact_loc_label:  'Location',
     contact_loc_val:    'Balıkesir, Turkey',
@@ -225,6 +226,7 @@ const TRANSLATIONS = {
     edu_msc_degree: 'Y. Lisans — Mekatronik Mühendisliği',
     edu_msc_thesis: 'Tez: Hava Araçlarında Makine Öğrenmesi ile Erken Arıza Tespiti',
     edu_bsc_degree: 'Lisans — Mekatronik Mühendisliği',
+    edu_bsc_thesis: 'Tez: Modüler Güdüm Kiti',
     lang_name:  'İngilizce',
     lang_level: 'B1 — Orta Seviye',
 
@@ -235,9 +237,9 @@ const TRANSLATIONS = {
     intern_title: 'Staj Bilgisi',
     exp1_title: 'Donanım Tasarım Mühendisi',
     exp1_date:  'Kas 2024 — Eyl 2026',
-    exp1_b1: 'VTOL ve drone platformları için STM32H753 tabanlı Otonom Uçuş Kontrol Kartı ve 6-60V girişli buck regülatör geliştirildi.',
+    exp1_b1: 'VTOL ve drone platformları için STM32H753 tabanlı Otonom Uçuş Kontrol Kartı geliştirildi.',
     exp1_b2: 'Ethernet switch, USB hub ve Cube Orange arayüzü barındıran genişletme kartları tasarlandı.',
-    exp1_b3: 'Statik İtki Test Sistemi, yarı hareketli Drone Test sistemi ve otomatik batarya şarj istasyonu geliştirildi.',
+    exp1_b3: '260 A akım kapasiteli, ayarlanabilir çok çıkışlı Güç Dağıtım Kartı (PDB) geliştirildi.',
     exp1_b4: '6-60V giriş gerilimi destekleyen buck regülatör geliştirildi.',
     exp1_b5: 'Ethernet switch ve USB hub barındıran expansion board tasarlandı.',
     exp1_b6: 'Cube Orange için expansion board tasarlandı.',
@@ -247,8 +249,8 @@ const TRANSLATIONS = {
     exp1_b10: 'Otomatik batarya şarj/deşarj istasyonu geliştirildi.',
     exp2_title: 'Gömülü Yazılım ve Donanım Tasarım Mühendisi',
     exp2_date:  'Haz 2024 - Eki 2024',
-    exp2_b1: 'Uçuş bilgisayarı mimarisi ve telemetri modülleri geliştirildi.',
-    exp2_b2: 'Otonom kontrol algoritmaları entegre edildi ve test süreçleri yürütüldü.',
+    exp2_b1: 'Sağlık ürünleri için çeşitli PCB tasarımları gerçekleştirildi.',
+    exp2_b2: 'Gömülü sistemler üzerinde Linux uygulamaları geliştirildi.',
     exp2_b3: 'Tıbbi cihazlar için mekanik tasarım ve prototip üretimleri yapıldı.',
     exp2_b4: 'Bazı laboratuvar testleri (DC yük, osiloskop) gerçekleştirildi.',
     exp2_b5: 'PCB Dizgi hattında görev alındı.',
@@ -363,6 +365,7 @@ const TRANSLATIONS = {
     contact_title:      'İletişime Geç',
     contact_desc:       'Havacılık, gömülü sistemler ve donanım tasarımı alanlarında fırsatlara açığım. Benimle iletişime geçmekten çekinmeyin.',
     contact_email_label:'E-posta',
+    contact_linkedin_label: 'LinkedIn',
     contact_phone_label:'Telefon',
     contact_loc_label:  'Konum',
     contact_loc_val:    'Balıkesir, Türkiye',
@@ -378,7 +381,11 @@ const TRANSLATIONS = {
 (function initStarfield() {
   const canvas = document.getElementById('starfield');
   const ctx    = canvas.getContext('2d');
-  let stars = [], W, H;
+  let stars = [], W, H, lastW = 0, lastH = 0;
+
+  function starCount() {
+    return window.innerWidth < 768 ? 90 : 180;
+  }
 
   function resize() {
     W = canvas.width  = window.innerWidth;
@@ -417,8 +424,21 @@ const TRANSLATIONS = {
     requestAnimationFrame(drawStars);
   }
 
-  resize(); createStars(180); drawStars();
-  window.addEventListener('resize', () => { resize(); createStars(180); });
+  resize();
+  lastW = W;
+  lastH = H;
+  createStars(starCount());
+  drawStars();
+  window.addEventListener('resize', () => {
+    const newW = window.innerWidth;
+    const newH = window.innerHeight;
+    if (newW !== lastW || Math.abs(newH - lastH) > 150) {
+      resize();
+      lastW = newW;
+      lastH = newH;
+      createStars(starCount());
+    }
+  });
 })();
 
 
@@ -461,7 +481,9 @@ function applyTranslations(lang) {
     }
   });
   typewriterTexts = t.typewriter_texts;
+  document.documentElement.setAttribute('lang', lang);
   document.documentElement.setAttribute('data-lang', lang);
+  document.dispatchEvent(new CustomEvent('langchange', { detail: lang }));
 }
 
 (function initLang() {
@@ -488,14 +510,34 @@ function applyTranslations(lang) {
   const navbar = document.getElementById('navbar');
   const burger = document.getElementById('hamburger');
 
+  function closeNav() {
+    navbar.classList.remove('nav-open');
+    burger.setAttribute('aria-expanded', 'false');
+  }
+
   window.addEventListener('scroll', () => {
     navbar.classList.toggle('scrolled', window.scrollY > 16);
   }, { passive: true });
 
-  burger.addEventListener('click', () => navbar.classList.toggle('nav-open'));
+  burger.addEventListener('click', () => {
+    const isOpen = navbar.classList.toggle('nav-open');
+    burger.setAttribute('aria-expanded', String(isOpen));
+  });
 
   document.querySelectorAll('.nav-links a').forEach(a => {
-    a.addEventListener('click', () => navbar.classList.remove('nav-open'));
+    a.addEventListener('click', closeNav);
+  });
+
+  document.addEventListener('click', (e) => {
+    if (navbar.classList.contains('nav-open') && !navbar.contains(e.target)) {
+      closeNav();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && navbar.classList.contains('nav-open')) {
+      closeNav();
+    }
   });
 })();
 
@@ -508,6 +550,16 @@ function applyTranslations(lang) {
   let ti    = 0;
   let ci    = 0;
   let del   = false;
+  let timer = null;
+
+  document.addEventListener('langchange', () => {
+    ti = 0;
+    ci = 0;
+    del = false;
+    el.textContent = '';
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(type, 150);
+  });
 
   function type() {
     const texts   = typewriterTexts;
@@ -515,20 +567,20 @@ function applyTranslations(lang) {
     if (!del) {
       el.textContent = current.slice(0, ci + 1);
       ci++;
-      if (ci === current.length) { del = true; setTimeout(type, 1800); return; }
+      if (ci === current.length) { del = true; timer = setTimeout(type, 1800); return; }
     } else {
       el.textContent = current.slice(0, ci - 1);
       ci--;
       if (ci === 0) {
         del = false;
         ti  = (ti + 1) % texts.length;
-        setTimeout(type, 280);
+        timer = setTimeout(type, 280);
         return;
       }
     }
-    setTimeout(type, del ? 44 : 68);
+    timer = setTimeout(type, del ? 44 : 68);
   }
-  setTimeout(type, 700);
+  timer = setTimeout(type, 700);
 })();
 
 
@@ -561,7 +613,7 @@ function applyTranslations(lang) {
         }
       });
     },
-    { threshold: 0.4 }
+    { rootMargin: '-25% 0px -60% 0px', threshold: 0 }
   );
   document.querySelectorAll('section[id]').forEach(s => obs.observe(s));
 })();
@@ -586,16 +638,38 @@ document.querySelectorAll('.project-card.reveal').forEach((card, i) => {
   const modalGallery = document.getElementById('modal-gallery');
   const modalPrev = document.getElementById('modal-prev');
   const modalNext = document.getElementById('modal-next');
-  
+  const lb = document.getElementById('lightbox-modal');
+  const lbImg = document.getElementById('lightbox-img');
+  const lbClose = document.querySelector('.close-lightbox');
+
   let currentGroup = [];
   let currentProjectIndex = -1;
 
-  function openModalForCard(group, index) {
-    if (index < 0 || index >= group.length) return;
-    currentGroup = group;
-    currentProjectIndex = index;
-    const card = group[index];
+  function syncBodyScrollLock() {
+    const anyOpen = modal.classList.contains('show') || (lb && lb.classList.contains('show'));
+    document.body.classList.toggle('modal-open', anyOpen);
+  }
 
+  function closeModal() {
+    modal.classList.remove('show');
+    syncBodyScrollLock();
+  }
+
+  function openLightbox(src, alt) {
+    if (!lb || !lbImg) return;
+    lbImg.src = src;
+    lbImg.alt = alt || '';
+    lb.classList.add('show');
+    syncBodyScrollLock();
+  }
+
+  function closeLightbox() {
+    if (!lb) return;
+    lb.classList.remove('show');
+    syncBodyScrollLock();
+  }
+
+  function renderModalContent(card) {
     const title = card.querySelector('h3') ? card.querySelector('h3').innerHTML : '';
     let desc = '';
     if (card.querySelector('.project-desc-long')) {
@@ -603,10 +677,19 @@ document.querySelectorAll('.project-card.reveal').forEach((card, i) => {
     } else if (card.querySelector('.project-desc')) {
       desc = card.querySelector('.project-desc').innerHTML;
     }
-    
-    if(modalTitle) modalTitle.innerHTML = title;
-    if(modalDesc) modalDesc.innerHTML = desc;
-    
+
+    if (modalTitle) modalTitle.innerHTML = title;
+    if (modalDesc) modalDesc.innerHTML = desc;
+  }
+
+  function openModalForCard(group, index) {
+    if (index < 0 || index >= group.length) return;
+    currentGroup = group;
+    currentProjectIndex = index;
+    const card = group[index];
+
+    renderModalContent(card);
+
     if (modalGallery) {
       modalGallery.innerHTML = '';
       const imagesContainer = card.querySelector('.project-images');
@@ -615,31 +698,17 @@ document.querySelectorAll('.project-card.reveal').forEach((card, i) => {
         imgs.forEach(img => {
           const clone = document.createElement('img');
           clone.src = img.getAttribute('src');
-          clone.style.height = '240px';
-          clone.style.minWidth = '200px';
-          clone.style.width = 'auto';
-          clone.style.maxWidth = '100%';
-          clone.style.borderRadius = '8px';
-          clone.style.objectFit = 'contain';
-          clone.style.scrollSnapAlign = 'start';
-          clone.style.cursor = 'zoom-in';
-          clone.style.backgroundColor = 'rgba(0,0,0,0.3)';
-          
-          clone.addEventListener('click', () => {
-            const lb = document.getElementById('lightbox-modal');
-            const lbImg = document.getElementById('lightbox-img');
-            if(lb && lbImg) {
-              lbImg.src = clone.src;
-              lb.classList.add('show');
-            }
-          });
-
+          clone.alt = img.getAttribute('alt') || '';
+          clone.className = 'modal-gallery-img';
+          clone.addEventListener('click', () => openLightbox(clone.src, clone.alt));
           modalGallery.appendChild(clone);
         });
       }
+      modalGallery.scrollLeft = 0;
     }
-    
+
     modal.classList.add('show');
+    syncBodyScrollLock();
   }
 
   projectGrids.forEach((grid) => {
@@ -663,27 +732,37 @@ document.querySelectorAll('.project-card.reveal').forEach((card, i) => {
     });
   });
 
-  if(closeBtn) closeBtn.addEventListener('click', () => modal.classList.remove('show'));
-  
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+
   modal.addEventListener('click', (e) => {
-    if (e.target === modal) modal.classList.remove('show');
+    if (e.target === modal) closeModal();
   });
 
-  const lb = document.getElementById('lightbox-modal');
-  const lbClose = document.querySelector('.close-lightbox');
-  if(lbClose) {
-    lbClose.addEventListener('click', () => lb.classList.remove('show'));
+  if (lbClose) {
+    lbClose.addEventListener('click', closeLightbox);
   }
-  if(lb) {
+  if (lb) {
     lb.addEventListener('click', (e) => {
-      if (e.target === lb || e.target === lbClose) lb.classList.remove('show');
+      if (e.target === lb || e.target === lbClose) closeLightbox();
     });
   }
 
+  document.addEventListener('langchange', () => {
+    if (modal.classList.contains('show') && currentProjectIndex >= 0 && currentGroup[currentProjectIndex]) {
+      renderModalContent(currentGroup[currentProjectIndex]);
+    }
+  });
+
   document.addEventListener('keydown', (e) => {
+    if (lb && lb.classList.contains('show')) {
+      if (e.key === 'Escape') {
+        closeLightbox();
+      }
+      return;
+    }
     if (!modal.classList.contains('show')) return;
     if (e.key === 'Escape') {
-      modal.classList.remove('show');
+      closeModal();
     } else if (e.key === 'ArrowLeft') {
       openModalForCard(currentGroup, (currentProjectIndex - 1 + currentGroup.length) % currentGroup.length);
     } else if (e.key === 'ArrowRight') {
@@ -691,14 +770,14 @@ document.querySelectorAll('.project-card.reveal').forEach((card, i) => {
     }
   });
 
-  if(modalPrev) {
+  if (modalPrev) {
     modalPrev.addEventListener('click', (e) => {
       e.stopPropagation();
       openModalForCard(currentGroup, (currentProjectIndex - 1 + currentGroup.length) % currentGroup.length);
     });
   }
-  
-  if(modalNext) {
+
+  if (modalNext) {
     modalNext.addEventListener('click', (e) => {
       e.stopPropagation();
       openModalForCard(currentGroup, (currentProjectIndex + 1) % currentGroup.length);
