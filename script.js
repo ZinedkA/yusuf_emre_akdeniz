@@ -700,34 +700,158 @@ function applyTranslations(lang) {
 })();
 
 /* ════════════════════════════════════════════
-   7. VISITOR COUNTER (owner-only visibility)
-      - Silent hit recorded for all visitors
+   7. UNIQUE & DAILY VISITOR COUNTER (owner-only)
+      - Refresh-safe deduplication via localStorage
+      - Separate counters: unique total & daily unique
       - Visible via ?stats=1 or 5 quick clicks on footer text
+      - Owner browser auto-excluded when opened with ?stats=1
 ════════════════════════════════════════════ */
 (function initVisitorCounter() {
-  const BADGE_URL = 'https://api.visitorbadge.io/api/visitors?path=ysfmrakdeniz.github.io&label=Ziyaret%C3%A7i&countColor=%232563eb&labelColor=%23121721';
-  const container = document.getElementById('owner-stats');
+  const TOTAL_BADGE_URL  = 'https://api.visitorbadge.io/api/visitors?path=ysfmrakdeniz.github.io.unique&label=Toplam%20Tekil&countColor=%232563eb&labelColor=%23121721';
+  const DAILY_BADGE_URL  = 'https://api.visitorbadge.io/api/daily?path=ysfmrakdeniz.github.io.daily&label=Bug%C3%BCn%20Tekil&countColor=%230284c7&labelColor=%23121721';
+  const TOTAL_STATUS_URL = 'https://visitorbadge.io/status?path=ysfmrakdeniz.github.io.unique';
+  const DAILY_STATUS_URL = 'https://visitorbadge.io/status?path=ysfmrakdeniz.github.io.daily';
+
+  const KEY_TOTAL  = 'yea_unique_total_v1';
+  const KEY_DAILY  = 'yea_unique_daily_v1';
+  const KEY_IGNORE = 'yea_stats_ignore_v1';
+
+  const container  = document.getElementById('owner-stats');
   const footerText = document.querySelector('.footer-content');
   let revealed = false;
 
-  function revealOwnerStats() {
+  function getTodayKey() {
+    try {
+      return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul' }).format(new Date());
+    } catch {
+      const now = new Date();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${now.getFullYear()}-${m}-${d}`;
+    }
+  }
+
+  function createLink(href, label) {
+    const a = document.createElement('a');
+    a.href = href;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.className = 'owner-stats-link';
+    a.textContent = label;
+    return a;
+  }
+
+  function getIgnoreLabel(ignored) {
+    if (currentLang === 'en') {
+      return ignored ? 'This browser is ignored' : 'Ignore this browser';
+    }
+    return ignored ? 'Bu tarayıcı sayılmıyor' : 'Bu tarayıcıyı sayma';
+  }
+
+  function revealOwnerStats(autoIgnore) {
     if (!container || revealed) return;
     revealed = true;
-    const img = document.createElement('img');
-    img.src = BADGE_URL;
-    img.alt = 'Visitor counter';
-    img.decoding = 'async';
-    container.appendChild(img);
+
+    if (autoIgnore) {
+      safeSetStorage(KEY_IGNORE, '1');
+    }
+
+    const panel = document.createElement('div');
+    panel.className = 'owner-stats-panel';
+
+    const header = document.createElement('span');
+    header.className = 'owner-stats-header';
+    header.textContent = currentLang === 'en'
+      ? 'Owner Stats (Unique & Daily)'
+      : 'İstatistik Paneli (Tekil & Günlük)';
+
+    const actions = document.createElement('div');
+    actions.className = 'owner-stats-actions';
+
+    const dailyLink = createLink(
+      DAILY_STATUS_URL,
+      currentLang === 'en' ? 'Daily Report (no +1)' : 'Günlük Tekil Rapor (0 artış)'
+    );
+    const totalLink = createLink(
+      TOTAL_STATUS_URL,
+      currentLang === 'en' ? 'Total Report (no +1)' : 'Toplam Tekil Rapor (0 artış)'
+    );
+
+    const badgesWrap = document.createElement('div');
+    badgesWrap.className = 'owner-stats-badges';
+    badgesWrap.hidden = true;
+
+    const loadBadgesBtn = document.createElement('button');
+    loadBadgesBtn.type = 'button';
+    loadBadgesBtn.className = 'owner-stats-btn';
+    loadBadgesBtn.textContent = currentLang === 'en'
+      ? 'Show Badges (+1)'
+      : 'Rozetleri Göster (+1)';
+    loadBadgesBtn.addEventListener('click', () => {
+      if (!badgesWrap.hidden) return;
+      const dailyImg = document.createElement('img');
+      dailyImg.src = DAILY_BADGE_URL;
+      dailyImg.alt = 'Daily unique visitor counter';
+      dailyImg.decoding = 'async';
+
+      const totalImg = document.createElement('img');
+      totalImg.src = TOTAL_BADGE_URL;
+      totalImg.alt = 'Total unique visitor counter';
+      totalImg.decoding = 'async';
+
+      badgesWrap.appendChild(dailyImg);
+      badgesWrap.appendChild(totalImg);
+      badgesWrap.hidden = false;
+      loadBadgesBtn.disabled = true;
+      loadBadgesBtn.hidden = true;
+    });
+
+    const ignoreBtn = document.createElement('button');
+    ignoreBtn.type = 'button';
+    ignoreBtn.className = 'owner-stats-btn owner-stats-toggle';
+    let isIgnored = safeGetStorage(KEY_IGNORE) === '1';
+    ignoreBtn.textContent = getIgnoreLabel(isIgnored);
+    ignoreBtn.setAttribute('aria-pressed', String(isIgnored));
+    ignoreBtn.addEventListener('click', () => {
+      isIgnored = !isIgnored;
+      safeSetStorage(KEY_IGNORE, isIgnored ? '1' : '0');
+      ignoreBtn.textContent = getIgnoreLabel(isIgnored);
+      ignoreBtn.setAttribute('aria-pressed', String(isIgnored));
+    });
+
+    actions.appendChild(dailyLink);
+    actions.appendChild(totalLink);
+    actions.appendChild(loadBadgesBtn);
+    actions.appendChild(ignoreBtn);
+
+    panel.appendChild(header);
+    panel.appendChild(actions);
+    panel.appendChild(badgesWrap);
+
+    container.appendChild(panel);
     container.hidden = false;
   }
 
   const params = new URLSearchParams(window.location.search);
-  if (params.get('stats') === '1') {
-    revealOwnerStats();
+  const isOwnerView = params.get('stats') === '1';
+
+  if (isOwnerView) {
+    revealOwnerStats(true);
   } else {
     window.addEventListener('load', () => {
-      const ping = new Image();
-      ping.src = BADGE_URL;
+      if (safeGetStorage(KEY_IGNORE) === '1') return;
+
+      const todayKey = getTodayKey();
+      if (safeGetStorage(KEY_TOTAL) !== '1') {
+        const totalPing = new Image();
+        totalPing.src = TOTAL_BADGE_URL;
+        safeSetStorage(KEY_TOTAL, '1');
+      }
+      if (safeGetStorage(KEY_DAILY) !== todayKey) {
+        const dailyPing = new Image();
+        dailyPing.src = DAILY_BADGE_URL;
+        safeSetStorage(KEY_DAILY, todayKey);
+      }
     });
   }
 
@@ -738,7 +862,7 @@ function applyTranslations(lang) {
       clicks++;
       if (resetTimer) clearTimeout(resetTimer);
       if (clicks >= 5) {
-        revealOwnerStats();
+        revealOwnerStats(false);
         clicks = 0;
         return;
       }
