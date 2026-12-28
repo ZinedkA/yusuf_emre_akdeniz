@@ -67,14 +67,29 @@
         </p>
         <div class="hero-actions reveal">
           <a href="#projects" class="btn btn-primary" id="hero-projects-btn" data-i18n="hero_btn_projects">View Projects</a>
-          <a href="Akdeniz_Yusuf_Emre_CV.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-icon" id="hero-cv-btn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-              <polyline points="7 10 12 15 17 10"/>
-              <line x1="12" y1="15" x2="12" y2="3"/>
-            </svg>
-            <span data-i18n="hero_btn_cv">Download CV</span>
-          </a>
+          <div class="cv-dropdown" id="cv-dropdown">
+            <button type="button" class="btn btn-ghost btn-icon cv-dropdown-toggle" id="hero-cv-btn" aria-haspopup="true" aria-expanded="false" aria-controls="cv-dropdown-menu">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span data-i18n="hero_btn_cv">Download CV</span>
+              <svg class="cv-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </button>
+            <div class="cv-dropdown-menu" id="cv-dropdown-menu" role="menu" hidden>
+              <a href="Akdeniz_Yusuf_Emre_CV.pdf" target="_blank" rel="noopener noreferrer" class="cv-dropdown-item" role="menuitem">
+                <span class="cv-lang-badge">TR</span>
+                <span data-i18n="hero_cv_tr">Turkish CV (PDF)</span>
+              </a>
+              <a href="Akdeniz_Yusuf_Emre_CV_EN.pdf" target="_blank" rel="noopener noreferrer" class="cv-dropdown-item" role="menuitem">
+                <span class="cv-lang-badge">EN</span>
+                <span data-i18n="hero_cv_en">English CV (PDF)</span>
+              </a>
+            </div>
+          </div>
           <a href="#contact" class="btn btn-ghost" id="hero-contact-btn" data-i18n="hero_btn_contact">Get in Touch</a>
         </div>
         <div class="hero-stats reveal">

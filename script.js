@@ -20,6 +20,8 @@ const TRANSLATIONS = {
     hero_btn_projects:  'View Projects',
     hero_btn_contact:   'Get in Touch',
     hero_btn_cv:        'Download CV',
+    hero_cv_tr:         'Turkish CV (PDF)',
+    hero_cv_en:         'English CV (PDF)',
     stat_experience:    'Years Experience',
     stat_projects:      'Competition Projects',
     stat_hw_projects:   'Professional Projects',
@@ -191,6 +193,8 @@ const TRANSLATIONS = {
     hero_btn_projects:  'Projeleri Gör',
     hero_btn_contact:   'İletişime Geç',
     hero_btn_cv:        'CV İndir',
+    hero_cv_tr:         'Türkçe CV (PDF)',
+    hero_cv_en:         'İngilizce CV (PDF)',
     stat_experience:    'Yıllık Deneyim',
     stat_projects:      'Yarışma Projesi',
     stat_hw_projects:   'Profesyonel Proje',
@@ -869,4 +873,42 @@ function applyTranslations(lang) {
       resetTimer = setTimeout(() => { clicks = 0; }, 3000);
     });
   }
+})();
+
+/* ════════════════════════════════════════════
+   8. CV LANGUAGE DROPDOWN (TR / EN)
+════════════════════════════════════════════ */
+(function initCvDropdown() {
+  const dropdown = document.getElementById('cv-dropdown');
+  const toggle   = document.getElementById('hero-cv-btn');
+  const menu     = document.getElementById('cv-dropdown-menu');
+  if (!dropdown || !toggle || !menu) return;
+
+  function setOpen(open) {
+    dropdown.classList.toggle('open', open);
+    menu.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+  }
+
+  toggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setOpen(menu.hidden);
+  });
+
+  menu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => setOpen(false));
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!menu.hidden && !dropdown.contains(e.target)) {
+      setOpen(false);
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !menu.hidden) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
 })();
