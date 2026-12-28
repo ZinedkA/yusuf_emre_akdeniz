@@ -708,7 +708,6 @@ function applyTranslations(lang) {
       - Refresh-safe deduplication via localStorage
       - Separate counters: unique total & daily unique
       - Visible via ?stats=1 or 5 quick clicks on footer text
-      - Owner browser auto-excluded when opened with ?stats=1
 ════════════════════════════════════════════ */
 (function initVisitorCounter() {
   const TOTAL_BADGE_URL  = 'https://api.visitorbadge.io/api/visitors?path=ysfmrakdeniz.github.io.unique&label=Toplam%20Tekil&countColor=%232563eb&labelColor=%23121721';
@@ -716,9 +715,8 @@ function applyTranslations(lang) {
   const TOTAL_STATUS_URL = 'https://visitorbadge.io/status?path=ysfmrakdeniz.github.io.unique';
   const DAILY_STATUS_URL = 'https://visitorbadge.io/status?path=ysfmrakdeniz.github.io.daily';
 
-  const KEY_TOTAL  = 'yea_unique_total_v1';
-  const KEY_DAILY  = 'yea_unique_daily_v1';
-  const KEY_IGNORE = 'yea_stats_ignore_v1';
+  const KEY_TOTAL = 'yea_unique_total_v1';
+  const KEY_DAILY = 'yea_unique_daily_v1';
 
   const container  = document.getElementById('owner-stats');
   const footerText = document.querySelector('.footer-content');
@@ -745,20 +743,9 @@ function applyTranslations(lang) {
     return a;
   }
 
-  function getIgnoreLabel(ignored) {
-    if (currentLang === 'en') {
-      return ignored ? 'This browser is ignored' : 'Ignore this browser';
-    }
-    return ignored ? 'Bu tarayıcı sayılmıyor' : 'Bu tarayıcıyı sayma';
-  }
-
-  function revealOwnerStats(autoIgnore) {
+  function revealOwnerStats() {
     if (!container || revealed) return;
     revealed = true;
-
-    if (autoIgnore) {
-      safeSetStorage(KEY_IGNORE, '1');
-    }
 
     const panel = document.createElement('div');
     panel.className = 'owner-stats-panel';
@@ -810,23 +797,9 @@ function applyTranslations(lang) {
       loadBadgesBtn.hidden = true;
     });
 
-    const ignoreBtn = document.createElement('button');
-    ignoreBtn.type = 'button';
-    ignoreBtn.className = 'owner-stats-btn owner-stats-toggle';
-    let isIgnored = safeGetStorage(KEY_IGNORE) === '1';
-    ignoreBtn.textContent = getIgnoreLabel(isIgnored);
-    ignoreBtn.setAttribute('aria-pressed', String(isIgnored));
-    ignoreBtn.addEventListener('click', () => {
-      isIgnored = !isIgnored;
-      safeSetStorage(KEY_IGNORE, isIgnored ? '1' : '0');
-      ignoreBtn.textContent = getIgnoreLabel(isIgnored);
-      ignoreBtn.setAttribute('aria-pressed', String(isIgnored));
-    });
-
     actions.appendChild(dailyLink);
     actions.appendChild(totalLink);
     actions.appendChild(loadBadgesBtn);
-    actions.appendChild(ignoreBtn);
 
     panel.appendChild(header);
     panel.appendChild(actions);
@@ -840,11 +813,9 @@ function applyTranslations(lang) {
   const isOwnerView = params.get('stats') === '1';
 
   if (isOwnerView) {
-    revealOwnerStats(true);
+    revealOwnerStats();
   } else {
     window.addEventListener('load', () => {
-      if (safeGetStorage(KEY_IGNORE) === '1') return;
-
       const todayKey = getTodayKey();
       if (safeGetStorage(KEY_TOTAL) !== '1') {
         const totalPing = new Image();
@@ -866,7 +837,7 @@ function applyTranslations(lang) {
       clicks++;
       if (resetTimer) clearTimeout(resetTimer);
       if (clicks >= 5) {
-        revealOwnerStats(false);
+        revealOwnerStats();
         clicks = 0;
         return;
       }

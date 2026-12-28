@@ -1021,12 +1021,6 @@ footer {
   color: var(--text-primary);
 }
 
-.owner-stats-toggle[aria-pressed="true"] {
-  border-color: var(--border-hover);
-  background: var(--accent-subtle);
-  color: var(--accent);
-}
-
 .owner-stats-badges {
   display: flex;
   flex-wrap: wrap;
